@@ -1,0 +1,5 @@
+kind: BUG FIXES
+body: 'tflog+tfsdklog: Prevented `fatal error: concurrent map writes` when logging with field value masking from multiple goroutines'
+time: 2026-12-07T02:13:16.000000+05:30
+custom:
+  Issue: "246"
