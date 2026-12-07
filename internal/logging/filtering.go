@@ -4,6 +4,7 @@
 package logging
 
 import (
+	"maps"
 	"strings"
 
 	"github.com/hashicorp/terraform-plugin-log/internal/fieldutils"
@@ -117,10 +118,15 @@ func OmitOrMask(tfLoggerOpts LoggerOpts, msg *string, additionalFields []map[str
 		return nil, true
 	}
 
-	// Apply the provider root LoggerOpts to apply masking to this log
-	tfLoggerOpts.ApplyMask(msg, tfLoggerOpts.Fields, additionalFieldsMap)
+	// Copy the logger fields, because ApplyMask changes the given maps in
+	// place and every log call that uses the same context shares them.
+	// Reference: https://github.com/hashicorp/terraform-plugin-log/issues/246
+	fieldsMap := maps.Clone(tfLoggerOpts.Fields)
 
-	return hclogutils.FieldMapsToArgs(tfLoggerOpts.Fields, additionalFieldsMap), false
+	// Apply the provider root LoggerOpts to apply masking to this log
+	tfLoggerOpts.ApplyMask(msg, fieldsMap, additionalFieldsMap)
+
+	return hclogutils.FieldMapsToArgs(fieldsMap, additionalFieldsMap), false
 }
 
 func argKeysContain(haystack []string, needles []string) bool {

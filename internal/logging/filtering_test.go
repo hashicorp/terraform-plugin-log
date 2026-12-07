@@ -4,6 +4,7 @@
 package logging_test
 
 import (
+	"maps"
 	"regexp"
 	"testing"
 
@@ -297,6 +298,114 @@ func TestApplyMask(t *testing.T) {
 
 			if diff := cmp.Diff(testCase.fieldMaps, testCase.expectedFieldMaps); diff != "" {
 				t.Errorf("unexpected difference detected in log arguments: %s", diff)
+			}
+		})
+	}
+}
+
+// Reference: https://github.com/hashicorp/terraform-plugin-log/issues/246
+func TestOmitOrMask(t *testing.T) {
+	t.Parallel()
+
+	testCases := map[string]struct {
+		lOpts            logging.LoggerOpts
+		additionalFields map[string]interface{}
+		expectedFields   map[string]interface{}
+	}{
+		"mask-field-values-with-field-keys": {
+			lOpts: logging.LoggerOpts{
+				Fields: map[string]interface{}{
+					"k1": "v1",
+					"k2": "v2",
+				},
+				MaskFieldValuesWithFieldKeys: []string{"k1", "k3"},
+			},
+			additionalFields: map[string]interface{}{
+				"k3": "v3",
+			},
+			expectedFields: map[string]interface{}{
+				"k1": "***",
+				"k2": "v2",
+				"k3": "***",
+			},
+		},
+		"mask-all-field-values-regexes": {
+			lOpts: logging.LoggerOpts{
+				Fields: map[string]interface{}{
+					"k1": "v1",
+					"k2": "v2",
+				},
+				MaskAllFieldValuesRegexes: []*regexp.Regexp{
+					regexp.MustCompile("v1|v3"),
+				},
+			},
+			additionalFields: map[string]interface{}{
+				"k3": "v3",
+			},
+			expectedFields: map[string]interface{}{
+				"k1": "***",
+				"k2": "v2",
+				"k3": "***",
+			},
+		},
+		"mask-all-field-values-strings": {
+			lOpts: logging.LoggerOpts{
+				Fields: map[string]interface{}{
+					"k1": "v1",
+					"k2": "v2",
+				},
+				MaskAllFieldValuesStrings: []string{"v1", "v3"},
+			},
+			additionalFields: map[string]interface{}{
+				"k3": "v3",
+			},
+			expectedFields: map[string]interface{}{
+				"k1": "***",
+				"k2": "v2",
+				"k3": "***",
+			},
+		},
+	}
+
+	for name, testCase := range testCases {
+
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			// All log calls that use the same context share the logger
+			// fields, so masking must not change them.
+			expectedLoggerFields := maps.Clone(testCase.lOpts.Fields)
+			expectedAdditionalFields := maps.Clone(testCase.additionalFields)
+			msg := testLogMsg
+
+			gotArgs, gotOmit := logging.OmitOrMask(testCase.lOpts, &msg, []map[string]interface{}{testCase.additionalFields})
+
+			if gotOmit {
+				t.Fatal("unexpected log omission")
+			}
+
+			gotFields := make(map[string]interface{}, len(gotArgs)/2)
+
+			for i := 0; i+1 < len(gotArgs); i += 2 {
+				key, ok := gotArgs[i].(string)
+
+				if !ok {
+					t.Fatalf("expected string key, got: %T", gotArgs[i])
+				}
+
+				gotFields[key] = gotArgs[i+1]
+			}
+
+			if diff := cmp.Diff(gotFields, testCase.expectedFields); diff != "" {
+				t.Errorf("unexpected difference detected in log arguments: %s", diff)
+			}
+
+			if diff := cmp.Diff(testCase.lOpts.Fields, expectedLoggerFields); diff != "" {
+				t.Errorf("unexpected difference detected in logger fields: %s", diff)
+			}
+
+			if diff := cmp.Diff(testCase.additionalFields, expectedAdditionalFields); diff != "" {
+				t.Errorf("unexpected difference detected in additional fields: %s", diff)
 			}
 		})
 	}

@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"regexp"
+	"sync"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -1107,6 +1108,51 @@ func TestMaskFieldValuesWithFieldKeys_NewContext(t *testing.T) {
 
 	if diff := cmp.Diff(expectedOutput, got); diff != "" {
 		t.Errorf("unexpected new logger output difference: %s", diff)
+	}
+}
+
+// Reference: https://github.com/hashicorp/terraform-plugin-log/issues/246
+func TestMaskFieldValuesWithFieldKeys_Concurrent(t *testing.T) {
+	t.Parallel()
+
+	var outputBuffer bytes.Buffer
+
+	ctx := context.Background()
+	ctx = loggertest.ProviderRoot(ctx, &outputBuffer)
+	ctx = tflog.SetField(ctx, "key1", "value1")
+	ctx = tflog.MaskFieldValuesWithFieldKeys(ctx, "key1")
+
+	const logCount = 10
+
+	var wg sync.WaitGroup
+
+	for range logCount {
+		wg.Go(func() {
+			tflog.Debug(ctx, "concurrent logger")
+		})
+	}
+
+	wg.Wait()
+
+	got, err := loggertest.MultilineJSONDecode(&outputBuffer)
+
+	if err != nil {
+		t.Fatalf("unable to read multiple line JSON: %s", err)
+	}
+
+	expectedOutput := make([]map[string]any, 0, logCount)
+
+	for range logCount {
+		expectedOutput = append(expectedOutput, map[string]any{
+			"@level":   "debug",
+			"@message": "concurrent logger",
+			"@module":  "provider",
+			"key1":     "***",
+		})
+	}
+
+	if diff := cmp.Diff(expectedOutput, got); diff != "" {
+		t.Errorf("unexpected logger output difference: %s", diff)
 	}
 }
 
