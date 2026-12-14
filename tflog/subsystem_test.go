@@ -107,6 +107,60 @@ func TestSubsystemSetField(t *testing.T) {
 	}
 }
 
+func TestSubsystemSetFields(t *testing.T) {
+	t.Parallel()
+
+	testCases := map[string]struct {
+		fields         map[string]interface{}
+		logMessage     string
+		expectedOutput []map[string]interface{}
+	}{
+		"with-fields": {
+			fields: map[string]interface{}{
+				"test-log-key-1": "test-log-value-1",
+				"test-log-key-2": "test-log-value-2",
+				"test-log-key-3": "test-log-value-3",
+			},
+			logMessage: "test message",
+			expectedOutput: []map[string]interface{}{
+				{
+					"@level":         "trace",
+					"@message":       "test message",
+					"@module":        testSubsystemModule,
+					"test-log-key-1": "test-log-value-1",
+					"test-log-key-2": "test-log-value-2",
+					"test-log-key-3": "test-log-value-3",
+				},
+			},
+		},
+	}
+
+	for name, testCase := range testCases {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			var outputBuffer bytes.Buffer
+
+			ctx := context.Background()
+			ctx = loggertest.ProviderRoot(ctx, &outputBuffer)
+			ctx = tflog.NewSubsystem(ctx, testSubsystem)
+			ctx = tflog.SubsystemSetFields(ctx, testSubsystem, testCase.fields)
+
+			tflog.SubsystemTrace(ctx, testSubsystem, testCase.logMessage)
+
+			got, err := loggertest.MultilineJSONDecode(&outputBuffer)
+
+			if err != nil {
+				t.Fatalf("unable to read multiple line JSON: %s", err)
+			}
+
+			if diff := cmp.Diff(testCase.expectedOutput, got); diff != "" {
+				t.Errorf("unexpected output difference: %s", diff)
+			}
+		})
+	}
+}
+
 // Reference: https://github.com/hashicorp/terraform-plugin-log/issues/131
 func TestSubsystemSetField_NewContext(t *testing.T) {
 	t.Parallel()
