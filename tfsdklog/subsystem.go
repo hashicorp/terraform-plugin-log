@@ -112,6 +112,26 @@ func SubsystemSetField(ctx context.Context, subsystem, key string, value interfa
 	return logging.SetSDKSubsystemTFLoggerOpts(ctx, subsystem, lOpts)
 }
 
+// SubsystemSetFields returns a new context.Context that has a modified logger for
+// the specified subsystem in it which will include all the provided key/value pairs
+// as fields in all its log output.
+//
+// In case of the same key is used multiple times (i.e. key collision),
+// the last one set is the one that gets persisted and then outputted with the logs.
+func SubsystemSetFields(ctx context.Context, subsystem string, fields map[string]interface{}) context.Context {
+	if subsystemIsOff(subsystem) {
+		return ctx
+	}
+
+	lOpts := logging.GetSDKSubsystemTFLoggerOpts(ctx, subsystem)
+
+	// Copy to prevent slice/map aliasing issues.
+	// Reference: https://github.com/hashicorp/terraform-plugin-log/issues/131
+	lOpts = logging.WithFields(fields)(lOpts.Copy())
+
+	return logging.SetSDKSubsystemTFLoggerOpts(ctx, subsystem, lOpts)
+}
+
 // SubsystemTrace logs `msg` at the trace level to the subsystem logger
 // specified in `ctx`, with optional `additionalFields` structured key-value
 // fields in the log output. Fields are shallow merged with any defined on the
