@@ -95,7 +95,7 @@ func SubsystemSetField(ctx context.Context, subsystem, key string, value interfa
 }
 
 // SubsystemSetFields returns a new context.Context that has a modified logger for
-// the specified subsystem in it which will include all the provided key/value pair
+// the specified subsystem in it which will include all the provided key/value pairs
 // as fields in all its log output.
 //
 // In case of the same key is used multiple times (i.e. key collision),
