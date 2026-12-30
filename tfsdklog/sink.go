@@ -9,6 +9,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"slices"
 	"strings"
 	"sync"
 	"syscall"
@@ -187,13 +188,7 @@ func newTestSink(testName string) (hclog.Logger, *hclog.LoggerOptions) {
 }
 
 func isValidLogLevel(level string) bool {
-	for _, validLevel := range ValidLevels {
-		if level == validLevel {
-			return true
-		}
-	}
-
-	return false
+	return slices.Contains(ValidLevels, level)
 }
 
 func newStdlogSink() (hclog.Logger, *hclog.LoggerOptions) {

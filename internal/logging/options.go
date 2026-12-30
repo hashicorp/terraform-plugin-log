@@ -5,6 +5,7 @@ package logging
 
 import (
 	"io"
+	"maps"
 	"os"
 	"regexp"
 	"strings"
@@ -53,7 +54,7 @@ type LoggerOpts struct {
 	IncludeTime bool
 
 	// Fields indicates the key/value pairs to be added to each of its log output.
-	Fields map[string]interface{}
+	Fields map[string]any
 
 	// IncludeRootFields indicates whether a new subsystem logger should
 	// copy existing fields from the root logger. This is only performed
@@ -194,9 +195,7 @@ func (o LoggerOpts) Copy() LoggerOpts {
 
 	// Copy all slice/map contents to prevent leaking memory references
 	// Reference: https://github.com/hashicorp/terraform-plugin-log/issues/131
-	for key, value := range o.Fields {
-		result.Fields[key] = value
-	}
+	maps.Copy(result.Fields, o.Fields)
 
 	copy(result.MaskAllFieldValuesRegexes, o.MaskAllFieldValuesRegexes)
 	copy(result.MaskAllFieldValuesStrings, o.MaskAllFieldValuesStrings)
@@ -279,11 +278,11 @@ func WithOutput(output io.Writer) Option {
 // Behind the scene, fields are stored in a map[string]interface{}:
 // this means that in case the same key is used multiple times (key collision),
 // the last one set is the one that gets persisted and then outputted with the logs.
-func WithField(key string, value interface{}) Option {
+func WithField(key string, value any) Option {
 	return func(l LoggerOpts) LoggerOpts {
 		// Lazily create this map, on first assignment
 		if l.Fields == nil {
-			l.Fields = make(map[string]interface{})
+			l.Fields = make(map[string]any)
 		}
 
 		l.Fields[key] = value
@@ -296,16 +295,14 @@ func WithField(key string, value interface{}) Option {
 // Behind the scene, fields are stored in a map[string]interface{}:
 // this means that in case the same key is used multiple times (key collision),
 // the last one set is the one that gets persisted and then outputted with the logs.
-func WithFields(fields map[string]interface{}) Option {
+func WithFields(fields map[string]any) Option {
 	return func(l LoggerOpts) LoggerOpts {
 		// Lazily create this map, on first assignment
 		if l.Fields == nil {
-			l.Fields = make(map[string]interface{})
+			l.Fields = make(map[string]any)
 		}
 
-		for k, v := range fields {
-			l.Fields[k] = v
-		}
+		maps.Copy(l.Fields, fields)
 
 		return l
 	}

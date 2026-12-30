@@ -18,7 +18,7 @@ func ExampleRootLogger() {
 
 	// Root SDK logger is now available for usage, such as writing entries,
 	// calling SetField(), or calling NewSubsystem().
-	tfsdklog.Trace(ctx, "hello, world", map[string]interface{}{
+	tfsdklog.Trace(ctx, "hello, world", map[string]any{
 		"foo":    123,
 		"colors": []string{"red", "blue", "green"},
 	})

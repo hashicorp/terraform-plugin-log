@@ -28,7 +28,7 @@ func TestProviderSubsystemLoggerKeyDoesNotCollideWithRootLoggerOpts(t *testing.T
 
 	got := logging.GetProviderRootTFLoggerOpts(ctx)
 
-	if diff := cmp.Diff(map[string]interface{}{"key": "value"}, got.Fields); diff != "" {
+	if diff := cmp.Diff(map[string]any{"key": "value"}, got.Fields); diff != "" {
 		t.Errorf("unexpected fields: %s", diff)
 	}
 
@@ -51,7 +51,7 @@ func TestProviderSubsystemLoggerKeyDoesNotCollideWithSubsystemLoggerOpts(t *test
 
 	got := logging.GetProviderSubsystemTFLoggerOpts(ctx, "foo")
 
-	if diff := cmp.Diff(map[string]interface{}{"key": "value"}, got.Fields); diff != "" {
+	if diff := cmp.Diff(map[string]any{"key": "value"}, got.Fields); diff != "" {
 		t.Errorf("unexpected fields: %s", diff)
 	}
 
@@ -73,7 +73,7 @@ func TestSDKSubsystemLoggerKeyDoesNotCollideWithRootLoggerOpts(t *testing.T) {
 
 	got := logging.GetSDKRootTFLoggerOpts(ctx)
 
-	if diff := cmp.Diff(map[string]interface{}{"key": "value"}, got.Fields); diff != "" {
+	if diff := cmp.Diff(map[string]any{"key": "value"}, got.Fields); diff != "" {
 		t.Errorf("unexpected fields: %s", diff)
 	}
 
@@ -96,7 +96,7 @@ func TestSDKSubsystemLoggerKeyDoesNotCollideWithSubsystemLoggerOpts(t *testing.T
 
 	got := logging.GetSDKSubsystemTFLoggerOpts(ctx, "foo")
 
-	if diff := cmp.Diff(map[string]interface{}{"key": "value"}, got.Fields); diff != "" {
+	if diff := cmp.Diff(map[string]any{"key": "value"}, got.Fields); diff != "" {
 		t.Errorf("unexpected fields: %s", diff)
 	}
 

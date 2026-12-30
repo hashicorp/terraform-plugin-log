@@ -26,8 +26,8 @@ func TestWithLevelFromEnv(t *testing.T) {
 		env                      map[string]string
 		rootOptions              []logging.Option
 		subsystemOptions         []logging.Option
-		expectedRootOutput       []map[string]interface{}
-		expectedSubsystemOutput  []map[string]interface{}
+		expectedRootOutput       []map[string]any
+		expectedSubsystemOutput  []map[string]any
 		expectedRootIsTrace      bool
 		expectedSubsystemIsTrace bool
 	}{
@@ -58,14 +58,14 @@ func TestWithLevelFromEnv(t *testing.T) {
 			},
 			rootOptions:      []logging.Option{tflog.WithLevelFromEnv("TF_LOG_PROVIDER", "example")},
 			subsystemOptions: []logging.Option{tflog.WithLevelFromEnv("TF_LOG_PROVIDER", "example", "my_subsystem")},
-			expectedRootOutput: []map[string]interface{}{
+			expectedRootOutput: []map[string]any{
 				{
 					"@level":   "debug",
 					"@message": "root debug",
 					"@module":  "provider",
 				},
 			},
-			expectedSubsystemOutput: []map[string]interface{}{
+			expectedSubsystemOutput: []map[string]any{
 				{
 					"@level":   "debug",
 					"@message": "subsystem debug",
@@ -81,14 +81,14 @@ func TestWithLevelFromEnv(t *testing.T) {
 			},
 			rootOptions:      []logging.Option{tflog.WithLevelFromEnv("TF_LOG_PROVIDER", "example")},
 			subsystemOptions: []logging.Option{tflog.WithLevelFromEnv("TF_LOG_PROVIDER", "example", "my_subsystem")},
-			expectedRootOutput: []map[string]interface{}{
+			expectedRootOutput: []map[string]any{
 				{
 					"@level":   "debug",
 					"@message": "root debug",
 					"@module":  "provider",
 				},
 			},
-			expectedSubsystemOutput: []map[string]interface{}{
+			expectedSubsystemOutput: []map[string]any{
 				{
 					"@level":   "debug",
 					"@message": "subsystem debug",
@@ -104,7 +104,7 @@ func TestWithLevelFromEnv(t *testing.T) {
 			},
 			rootOptions:      []logging.Option{tflog.WithLevelFromEnv("TF_LOG_PROVIDER", "example")},
 			subsystemOptions: []logging.Option{tflog.WithLevelFromEnv("TF_LOG_PROVIDER", "example", "my_subsystem")},
-			expectedRootOutput: []map[string]interface{}{
+			expectedRootOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "root trace",
@@ -116,7 +116,7 @@ func TestWithLevelFromEnv(t *testing.T) {
 					"@module":  "provider",
 				},
 			},
-			expectedSubsystemOutput: []map[string]interface{}{
+			expectedSubsystemOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "subsystem trace",
@@ -138,7 +138,7 @@ func TestWithLevelFromEnv(t *testing.T) {
 			rootOptions:        []logging.Option{tflog.WithLevelFromEnv("TF_LOG_PROVIDER", "example")},
 			subsystemOptions:   []logging.Option{tflog.WithLevelFromEnv("TF_LOG_PROVIDER", "example", "my_subsystem")},
 			expectedRootOutput: nil,
-			expectedSubsystemOutput: []map[string]interface{}{
+			expectedSubsystemOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "subsystem trace",
@@ -159,14 +159,14 @@ func TestWithLevelFromEnv(t *testing.T) {
 			subsystemOptions: []logging.Option{
 				tflog.WithLevelFromEnv("TF_LOG_PROVIDER", "example", "my_subsystem"),
 			},
-			expectedRootOutput: []map[string]interface{}{
+			expectedRootOutput: []map[string]any{
 				{
 					"@level":   "debug",
 					"@message": "root debug",
 					"@module":  "provider",
 				},
 			},
-			expectedSubsystemOutput: []map[string]interface{}{
+			expectedSubsystemOutput: []map[string]any{
 				{
 					"@level":   "debug",
 					"@message": "subsystem debug",

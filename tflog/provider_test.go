@@ -21,16 +21,16 @@ func TestSetField(t *testing.T) {
 
 	testCases := map[string]struct {
 		key              string
-		value            interface{}
+		value            any
 		logMessage       string
-		additionalFields []map[string]interface{}
-		expectedOutput   []map[string]interface{}
+		additionalFields []map[string]any
+		expectedOutput   []map[string]any
 	}{
 		"no-log-fields": {
 			key:        "test-with-key",
 			value:      "test-with-value",
 			logMessage: "test message",
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":        "trace",
 					"@message":      "test message",
@@ -42,7 +42,7 @@ func TestSetField(t *testing.T) {
 		"mismatched-with-field": {
 			key:        "unfielded-test-with-key",
 			logMessage: "test message",
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":                  "trace",
 					"@message":                "test message",
@@ -55,14 +55,14 @@ func TestSetField(t *testing.T) {
 			key:        "test-with-key",
 			value:      "test-with-value",
 			logMessage: "test message",
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"test-log-key-1": "test-log-value-1",
 					"test-log-key-2": "test-log-value-2",
 					"test-log-key-3": "test-log-value-3",
 				},
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":         "trace",
 					"@message":       "test message",
@@ -150,12 +150,12 @@ func TestTrace(t *testing.T) {
 
 	testCases := map[string]struct {
 		message          string
-		additionalFields []map[string]interface{}
-		expectedOutput   []map[string]interface{}
+		additionalFields []map[string]any
+		expectedOutput   []map[string]any
 	}{
 		"no-fields": {
 			message: "test message",
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "test message",
@@ -165,14 +165,14 @@ func TestTrace(t *testing.T) {
 		},
 		"fields-single-map": {
 			message: "test message",
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"test-key-1": "test-value-1",
 					"test-key-2": "test-value-2",
 					"test-key-3": "test-value-3",
 				},
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":     "trace",
 					"@message":   "test message",
@@ -185,7 +185,7 @@ func TestTrace(t *testing.T) {
 		},
 		"fields-multiple-maps": {
 			message: "test message",
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"test-key-1": "test-value-1-map1",
 					"test-key-2": "test-value-2-map1",
@@ -197,7 +197,7 @@ func TestTrace(t *testing.T) {
 					"test-key-5": "test-value-5-map2",
 				},
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":     "trace",
 					"@message":   "test message",
@@ -242,12 +242,12 @@ func TestDebug(t *testing.T) {
 
 	testCases := map[string]struct {
 		message          string
-		additionalFields []map[string]interface{}
-		expectedOutput   []map[string]interface{}
+		additionalFields []map[string]any
+		expectedOutput   []map[string]any
 	}{
 		"no-fields": {
 			message: "test message",
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "debug",
 					"@message": "test message",
@@ -257,14 +257,14 @@ func TestDebug(t *testing.T) {
 		},
 		"fields-single-map": {
 			message: "test message",
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"test-key-1": "test-value-1",
 					"test-key-2": "test-value-2",
 					"test-key-3": "test-value-3",
 				},
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":     "debug",
 					"@message":   "test message",
@@ -277,7 +277,7 @@ func TestDebug(t *testing.T) {
 		},
 		"fields-multiple-maps": {
 			message: "test message",
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"test-key-1": "test-value-1-map1",
 					"test-key-2": "test-value-2-map1",
@@ -289,7 +289,7 @@ func TestDebug(t *testing.T) {
 					"test-key-5": "test-value-5-map2",
 				},
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":     "debug",
 					"@message":   "test message",
@@ -334,12 +334,12 @@ func TestInfo(t *testing.T) {
 
 	testCases := map[string]struct {
 		message          string
-		additionalFields []map[string]interface{}
-		expectedOutput   []map[string]interface{}
+		additionalFields []map[string]any
+		expectedOutput   []map[string]any
 	}{
 		"no-fields": {
 			message: "test message",
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "info",
 					"@message": "test message",
@@ -349,14 +349,14 @@ func TestInfo(t *testing.T) {
 		},
 		"fields-single-map": {
 			message: "test message",
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"test-key-1": "test-value-1",
 					"test-key-2": "test-value-2",
 					"test-key-3": "test-value-3",
 				},
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":     "info",
 					"@message":   "test message",
@@ -369,7 +369,7 @@ func TestInfo(t *testing.T) {
 		},
 		"fields-multiple-maps": {
 			message: "test message",
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"test-key-1": "test-value-1-map1",
 					"test-key-2": "test-value-2-map1",
@@ -381,7 +381,7 @@ func TestInfo(t *testing.T) {
 					"test-key-5": "test-value-5-map2",
 				},
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":     "info",
 					"@message":   "test message",
@@ -426,12 +426,12 @@ func TestWarn(t *testing.T) {
 
 	testCases := map[string]struct {
 		message          string
-		additionalFields []map[string]interface{}
-		expectedOutput   []map[string]interface{}
+		additionalFields []map[string]any
+		expectedOutput   []map[string]any
 	}{
 		"no-fields": {
 			message: "test message",
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "warn",
 					"@message": "test message",
@@ -441,14 +441,14 @@ func TestWarn(t *testing.T) {
 		},
 		"fields-single-map": {
 			message: "test message",
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"test-key-1": "test-value-1",
 					"test-key-2": "test-value-2",
 					"test-key-3": "test-value-3",
 				},
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":     "warn",
 					"@message":   "test message",
@@ -461,7 +461,7 @@ func TestWarn(t *testing.T) {
 		},
 		"fields-multiple-maps": {
 			message: "test message",
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"test-key-1": "test-value-1-map1",
 					"test-key-2": "test-value-2-map1",
@@ -473,7 +473,7 @@ func TestWarn(t *testing.T) {
 					"test-key-5": "test-value-5-map2",
 				},
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":     "warn",
 					"@message":   "test message",
@@ -518,12 +518,12 @@ func TestError(t *testing.T) {
 
 	testCases := map[string]struct {
 		message          string
-		additionalFields []map[string]interface{}
-		expectedOutput   []map[string]interface{}
+		additionalFields []map[string]any
+		expectedOutput   []map[string]any
 	}{
 		"no-fields": {
 			message: "test message",
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "error",
 					"@message": "test message",
@@ -533,14 +533,14 @@ func TestError(t *testing.T) {
 		},
 		"fields-single-map": {
 			message: "test message",
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"test-key-1": "test-value-1",
 					"test-key-2": "test-value-2",
 					"test-key-3": "test-value-3",
 				},
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":     "error",
 					"@message":   "test message",
@@ -553,7 +553,7 @@ func TestError(t *testing.T) {
 		},
 		"fields-multiple-maps": {
 			message: "test message",
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"test-key-1": "test-value-1-map1",
 					"test-key-2": "test-value-2-map1",
@@ -565,7 +565,7 @@ func TestError(t *testing.T) {
 					"test-key-5": "test-value-5-map2",
 				},
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":     "error",
 					"@message":   "test message",
@@ -612,20 +612,20 @@ func TestOmitLogWithFieldKeys(t *testing.T) {
 
 	testCases := map[string]struct {
 		msg              string
-		additionalFields []map[string]interface{}
+		additionalFields []map[string]any
 		omitLogKeys      []string
-		expectedOutput   []map[string]interface{}
+		expectedOutput   []map[string]any
 	}{
 		"no-omission": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			omitLogKeys: []string{},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "warn",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -637,14 +637,14 @@ func TestOmitLogWithFieldKeys(t *testing.T) {
 		},
 		"no-key-matches": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			omitLogKeys: []string{"k3", "K3"},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "warn",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -656,7 +656,7 @@ func TestOmitLogWithFieldKeys(t *testing.T) {
 		},
 		"omit-log-by-key": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -734,20 +734,20 @@ func TestOmitLogWithMessageRegexes(t *testing.T) {
 
 	testCases := map[string]struct {
 		msg                   string
-		additionalFields      []map[string]interface{}
+		additionalFields      []map[string]any
 		omitLogMatchingRegexp []*regexp.Regexp
-		expectedOutput        []map[string]interface{}
+		expectedOutput        []map[string]any
 	}{
 		"no-omission": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			omitLogMatchingRegexp: []*regexp.Regexp{},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "debug",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -759,14 +759,14 @@ func TestOmitLogWithMessageRegexes(t *testing.T) {
 		},
 		"no-matches": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			omitLogMatchingRegexp: []*regexp.Regexp{regexp.MustCompile("(?i)BaAnAnA")},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "debug",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -778,7 +778,7 @@ func TestOmitLogWithMessageRegexes(t *testing.T) {
 		},
 		"omit-log-matching-regexp": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -856,20 +856,20 @@ func TestOmitLogWithMessageStrings(t *testing.T) {
 
 	testCases := map[string]struct {
 		msg                   string
-		additionalFields      []map[string]interface{}
+		additionalFields      []map[string]any
 		omitLogMatchingString []string
-		expectedOutput        []map[string]interface{}
+		expectedOutput        []map[string]any
 	}{
 		"no-omission": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			omitLogMatchingString: []string{},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "debug",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -881,14 +881,14 @@ func TestOmitLogWithMessageStrings(t *testing.T) {
 		},
 		"no-matches": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			omitLogMatchingString: []string{"BaAnAnA"},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "debug",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -900,7 +900,7 @@ func TestOmitLogWithMessageStrings(t *testing.T) {
 		},
 		"omit-log-matching-string": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -978,20 +978,20 @@ func TestMaskFieldValuesWithFieldKeys(t *testing.T) {
 
 	testCases := map[string]struct {
 		msg              string
-		additionalFields []map[string]interface{}
+		additionalFields []map[string]any
 		maskLogKeys      []string
-		expectedOutput   []map[string]interface{}
+		expectedOutput   []map[string]any
 	}{
 		"no-masking": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			maskLogKeys: []string{},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "error",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1003,14 +1003,14 @@ func TestMaskFieldValuesWithFieldKeys(t *testing.T) {
 		},
 		"no-key-matches": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			maskLogKeys: []string{"k3", "K3"},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "error",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1022,14 +1022,14 @@ func TestMaskFieldValuesWithFieldKeys(t *testing.T) {
 		},
 		"mask-log-by-key": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			maskLogKeys: []string{"k1", "k2", "k3"},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "error",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1161,20 +1161,20 @@ func TestMaskAllFieldValuesRegexes(t *testing.T) {
 
 	testCases := map[string]struct {
 		msg              string
-		additionalFields []map[string]interface{}
+		additionalFields []map[string]any
 		expressions      []*regexp.Regexp
-		expectedOutput   []map[string]interface{}
+		expectedOutput   []map[string]any
 	}{
 		"no-masking": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			expressions: []*regexp.Regexp{},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1186,14 +1186,14 @@ func TestMaskAllFieldValuesRegexes(t *testing.T) {
 		},
 		"no-matches": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			expressions: []*regexp.Regexp{regexp.MustCompile("v3"), regexp.MustCompile("v4")},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1205,14 +1205,14 @@ func TestMaskAllFieldValuesRegexes(t *testing.T) {
 		},
 		"mask-matching-regexp": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1 plus text",
 					"k2": "v2 more text",
 				},
 			},
 			expressions: []*regexp.Regexp{regexp.MustCompile("v1|v2")},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1299,20 +1299,20 @@ func TestMaskAllFieldValuesStrings(t *testing.T) {
 
 	testCases := map[string]struct {
 		msg              string
-		additionalFields []map[string]interface{}
+		additionalFields []map[string]any
 		matchingStrings  []string
-		expectedOutput   []map[string]interface{}
+		expectedOutput   []map[string]any
 	}{
 		"no-masking": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			matchingStrings: []string{},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1324,14 +1324,14 @@ func TestMaskAllFieldValuesStrings(t *testing.T) {
 		},
 		"no-matches": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			matchingStrings: []string{"v3", "v4"},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1343,14 +1343,14 @@ func TestMaskAllFieldValuesStrings(t *testing.T) {
 		},
 		"mask-matching-strings": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1 plus text",
 					"k2": "v2 more text",
 				},
 			},
 			matchingStrings: []string{"v1", "v2"},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1437,20 +1437,20 @@ func TestMaskMessageRegexes(t *testing.T) {
 
 	testCases := map[string]struct {
 		msg                   string
-		additionalFields      []map[string]interface{}
+		additionalFields      []map[string]any
 		maskLogMatchingRegexp []*regexp.Regexp
-		expectedOutput        []map[string]interface{}
+		expectedOutput        []map[string]any
 	}{
 		"no-masking": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			maskLogMatchingRegexp: []*regexp.Regexp{},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1462,14 +1462,14 @@ func TestMaskMessageRegexes(t *testing.T) {
 		},
 		"no-matches": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			maskLogMatchingRegexp: []*regexp.Regexp{regexp.MustCompile("(?i)BaAnAnA")},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1481,14 +1481,14 @@ func TestMaskMessageRegexes(t *testing.T) {
 		},
 		"mask-log-matching-regexp": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			maskLogMatchingRegexp: []*regexp.Regexp{regexp.MustCompile("BAZ$")},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured ***",
@@ -1581,20 +1581,20 @@ func TestMaskMessageStrings(t *testing.T) {
 
 	testCases := map[string]struct {
 		msg                   string
-		additionalFields      []map[string]interface{}
+		additionalFields      []map[string]any
 		maskLogMatchingString []string
-		expectedOutput        []map[string]interface{}
+		expectedOutput        []map[string]any
 	}{
 		"no-masking": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			maskLogMatchingString: []string{},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "info",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1606,14 +1606,14 @@ func TestMaskMessageStrings(t *testing.T) {
 		},
 		"no-matches": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			maskLogMatchingString: []string{"BaAnAnA"},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "info",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1625,14 +1625,14 @@ func TestMaskMessageStrings(t *testing.T) {
 		},
 		"mask-log-matching-string": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			maskLogMatchingString: []string{"incorrectly configured BAZ"},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "info",
 					"@message": "System FOO has caused error BAR because of ***",
@@ -1725,20 +1725,20 @@ func TestMaskLogRegexes(t *testing.T) {
 
 	testCases := map[string]struct {
 		msg              string
-		additionalFields []map[string]interface{}
+		additionalFields []map[string]any
 		expressions      []*regexp.Regexp
-		expectedOutput   []map[string]interface{}
+		expectedOutput   []map[string]any
 	}{
 		"no-masking": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			expressions: []*regexp.Regexp{},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1750,14 +1750,14 @@ func TestMaskLogRegexes(t *testing.T) {
 		},
 		"no-matches": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			expressions: []*regexp.Regexp{regexp.MustCompile("v3"), regexp.MustCompile("v4"), regexp.MustCompile("(?i)BaAnAnA")},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1769,14 +1769,14 @@ func TestMaskLogRegexes(t *testing.T) {
 		},
 		"mask-matching-regexp": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1 plus text",
 					"k2": "v2 more text",
 				},
 			},
 			expressions: []*regexp.Regexp{regexp.MustCompile("v1|v2"), regexp.MustCompile("FOO|BAR|BAZ")},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System *** has caused error *** because of incorrectly configured ***",
@@ -1818,20 +1818,20 @@ func TestMaskLogStrings(t *testing.T) {
 
 	testCases := map[string]struct {
 		msg              string
-		additionalFields []map[string]interface{}
+		additionalFields []map[string]any
 		matchingStrings  []string
-		expectedOutput   []map[string]interface{}
+		expectedOutput   []map[string]any
 	}{
 		"no-masking": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			matchingStrings: []string{},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1843,14 +1843,14 @@ func TestMaskLogStrings(t *testing.T) {
 		},
 		"no-matches": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			matchingStrings: []string{"v3", "v4"},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System FOO has caused error BAR because of incorrectly configured BAZ",
@@ -1862,14 +1862,14 @@ func TestMaskLogStrings(t *testing.T) {
 		},
 		"mask-matching-strings": {
 			msg: testLogMsg,
-			additionalFields: []map[string]interface{}{
+			additionalFields: []map[string]any{
 				{
 					"k1": "v1 plus text",
 					"k2": "v2 more text",
 				},
 			},
 			matchingStrings: []string{"v1", "v2", "FOO", "BAR", "BAZ"},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":   "trace",
 					"@message": "System *** has caused error *** because of incorrectly configured ***",

@@ -24,8 +24,8 @@ func TestWithLevelFromEnv(t *testing.T) {
 		env                      map[string]string
 		rootOption               logging.Option
 		subsystemOption          logging.Option
-		expectedRootOutput       []map[string]interface{}
-		expectedSubsystemOutput  []map[string]interface{}
+		expectedRootOutput       []map[string]any
+		expectedSubsystemOutput  []map[string]any
 		expectedRootIsTrace      bool
 		expectedSubsystemIsTrace bool
 	}{
@@ -56,7 +56,7 @@ func TestWithLevelFromEnv(t *testing.T) {
 			},
 			rootOption:      tfsdklog.WithLevelFromEnv("TF_LOG_SDK"),
 			subsystemOption: tfsdklog.WithLevelFromEnv("TF_LOG_SDK", "framework"),
-			expectedRootOutput: []map[string]interface{}{
+			expectedRootOutput: []map[string]any{
 				{
 					"@level":    "debug",
 					"@message":  "root debug",
@@ -64,7 +64,7 @@ func TestWithLevelFromEnv(t *testing.T) {
 					"tf_req_id": "123",
 				},
 			},
-			expectedSubsystemOutput: []map[string]interface{}{
+			expectedSubsystemOutput: []map[string]any{
 				{
 					"@level":    "debug",
 					"@message":  "subsystem debug",
@@ -82,7 +82,7 @@ func TestWithLevelFromEnv(t *testing.T) {
 			},
 			rootOption:      tfsdklog.WithLevelFromEnv("TF_LOG_SDK"),
 			subsystemOption: tfsdklog.WithLevelFromEnv("TF_LOG_SDK", "framework"),
-			expectedRootOutput: []map[string]interface{}{
+			expectedRootOutput: []map[string]any{
 				{
 					"@level":    "trace",
 					"@message":  "root trace",
@@ -96,7 +96,7 @@ func TestWithLevelFromEnv(t *testing.T) {
 					"tf_req_id": "123",
 				},
 			},
-			expectedSubsystemOutput: []map[string]interface{}{
+			expectedSubsystemOutput: []map[string]any{
 				{
 					"@level":    "trace",
 					"@message":  "subsystem trace",
@@ -121,7 +121,7 @@ func TestWithLevelFromEnv(t *testing.T) {
 			},
 			rootOption:      tfsdklog.WithLevelFromEnv("TF_LOG_SDK"),
 			subsystemOption: tfsdklog.WithLevelFromEnv("TF_LOG_SDK", "framework"),
-			expectedRootOutput: []map[string]interface{}{
+			expectedRootOutput: []map[string]any{
 				{
 					"@level":    "debug",
 					"@message":  "root debug",
@@ -129,7 +129,7 @@ func TestWithLevelFromEnv(t *testing.T) {
 					"tf_req_id": "123",
 				},
 			},
-			expectedSubsystemOutput: []map[string]interface{}{
+			expectedSubsystemOutput: []map[string]any{
 				{
 					"@level":    "debug",
 					"@message":  "subsystem debug",
@@ -148,7 +148,7 @@ func TestWithLevelFromEnv(t *testing.T) {
 			rootOption:         tfsdklog.WithLevelFromEnv("TF_LOG_SDK"),
 			subsystemOption:    tfsdklog.WithLevelFromEnv("TF_LOG_SDK", "framework"),
 			expectedRootOutput: nil,
-			expectedSubsystemOutput: []map[string]interface{}{
+			expectedSubsystemOutput: []map[string]any{
 				{
 					"@level":    "trace",
 					"@message":  "subsystem trace",
@@ -174,7 +174,7 @@ func TestWithLevelFromEnv(t *testing.T) {
 			},
 			rootOption:      tfsdklog.WithLevelFromEnv("TF_LOG_SDK"),
 			subsystemOption: tfsdklog.WithLevelFromEnv("TF_LOG_SDK", "framework"),
-			expectedRootOutput: []map[string]interface{}{
+			expectedRootOutput: []map[string]any{
 				{
 					"@level":    "trace",
 					"@message":  "root trace",

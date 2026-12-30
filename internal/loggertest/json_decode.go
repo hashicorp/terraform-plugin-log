@@ -9,13 +9,13 @@ import (
 	"io"
 )
 
-func MultilineJSONDecode(data io.Reader) ([]map[string]interface{}, error) {
-	var result []map[string]interface{}
+func MultilineJSONDecode(data io.Reader) ([]map[string]any, error) {
+	var result []map[string]any
 
 	dec := json.NewDecoder(data)
 
 	for {
-		var entry map[string]interface{}
+		var entry map[string]any
 
 		err := dec.Decode(&entry)
 

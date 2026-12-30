@@ -11,6 +11,6 @@ import (
 
 // MultilineJSONDecode supports decoding the output of a JSON logger into a
 // slice of maps, with each element representing a log entry.
-func MultilineJSONDecode(data io.Reader) ([]map[string]interface{}, error) {
+func MultilineJSONDecode(data io.Reader) ([]map[string]any, error) {
 	return loggertest.MultilineJSONDecode(data)
 }

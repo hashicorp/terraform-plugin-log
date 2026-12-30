@@ -21,7 +21,7 @@ func ExampleNewSubsystem() {
 
 	// messages logged to the subsystem will carry the subsystem name with
 	// them
-	SubsystemTrace(subCtx, "my-subsystem", "hello, world", map[string]interface{}{"foo": 123})
+	SubsystemTrace(subCtx, "my-subsystem", "hello, world", map[string]any{"foo": 123})
 
 	// Output:
 	// {"@level":"trace","@message":"hello, world","@module":"sdk.my-subsystem","foo":123}
@@ -44,14 +44,14 @@ func ExampleNewSubsystem_withLevel() {
 	subCtx := NewSubsystem(exampleCtx, "my-subsystem", WithLevelFromEnv("EXAMPLE_SUBSYSTEM_LEVEL"))
 
 	// this won't actually get output, it's not at WARN or higher
-	SubsystemTrace(subCtx, "my-subsystem", "hello, world", map[string]interface{}{"foo": 123})
+	SubsystemTrace(subCtx, "my-subsystem", "hello, world", map[string]any{"foo": 123})
 
 	// the parent logger will still output at its configured TRACE level,
 	// though
-	Trace(subCtx, "hello, world", map[string]interface{}{"foo": 123})
+	Trace(subCtx, "hello, world", map[string]any{"foo": 123})
 
 	// and the subsystem logger will output at the WARN level
-	SubsystemWarn(subCtx, "my-subsystem", "hello, world", map[string]interface{}{"foo": 123})
+	SubsystemWarn(subCtx, "my-subsystem", "hello, world", map[string]any{"foo": 123})
 
 	// Output:
 	// {"@level":"trace","@message":"hello, world","@module":"sdk","foo":123}
@@ -88,7 +88,7 @@ func ExampleSubsystemTrace() {
 	exampleCtx = NewSubsystem(exampleCtx, "my-subsystem")
 
 	// non-example-setup code begins here
-	SubsystemTrace(exampleCtx, "my-subsystem", "hello, world", map[string]interface{}{
+	SubsystemTrace(exampleCtx, "my-subsystem", "hello, world", map[string]any{
 		"foo":    123,
 		"colors": []string{"red", "blue", "green"},
 	})
@@ -107,7 +107,7 @@ func ExampleSubsystemDebug() {
 	exampleCtx = NewSubsystem(exampleCtx, "my-subsystem")
 
 	// non-example-setup code begins here
-	SubsystemDebug(exampleCtx, "my-subsystem", "hello, world", map[string]interface{}{
+	SubsystemDebug(exampleCtx, "my-subsystem", "hello, world", map[string]any{
 		"foo":    123,
 		"colors": []string{"red", "blue", "green"},
 	})
@@ -126,7 +126,7 @@ func ExampleSubsystemInfo() {
 	exampleCtx = NewSubsystem(exampleCtx, "my-subsystem")
 
 	// non-example-setup code begins here
-	SubsystemInfo(exampleCtx, "my-subsystem", "hello, world", map[string]interface{}{
+	SubsystemInfo(exampleCtx, "my-subsystem", "hello, world", map[string]any{
 		"foo":    123,
 		"colors": []string{"red", "blue", "green"},
 	})
@@ -145,7 +145,7 @@ func ExampleSubsystemWarn() {
 	exampleCtx = NewSubsystem(exampleCtx, "my-subsystem")
 
 	// non-example-setup code begins here
-	SubsystemWarn(exampleCtx, "my-subsystem", "hello, world", map[string]interface{}{
+	SubsystemWarn(exampleCtx, "my-subsystem", "hello, world", map[string]any{
 		"foo":    123,
 		"colors": []string{"red", "blue", "green"},
 	})
@@ -164,7 +164,7 @@ func ExampleSubsystemError() {
 	exampleCtx = NewSubsystem(exampleCtx, "my-subsystem")
 
 	// non-example-setup code begins here
-	SubsystemError(exampleCtx, "my-subsystem", "hello, world", map[string]interface{}{
+	SubsystemError(exampleCtx, "my-subsystem", "hello, world", map[string]any{
 		"foo":    123,
 		"colors": []string{"red", "blue", "green"},
 	})
@@ -188,7 +188,7 @@ func ExampleSubsystemMaskFieldValuesWithFieldKeys() {
 	exampleCtx = SubsystemMaskFieldValuesWithFieldKeys(exampleCtx, "my-subsystem", "field1")
 
 	// all messages logged with exampleCtx will now have field1=***
-	SubsystemTrace(exampleCtx, "my-subsystem", "example log message", map[string]interface{}{
+	SubsystemTrace(exampleCtx, "my-subsystem", "example log message", map[string]any{
 		"field1": 123,
 		"field2": 456,
 	})
@@ -213,7 +213,7 @@ func ExampleSubsystemMaskAllFieldValuesRegexes() {
 
 	// all messages logged with exampleCtx will now have field values matching
 	// the above regular expressions, replaced with ***
-	SubsystemTrace(exampleCtx, "my-subsystem", "example log message", map[string]interface{}{
+	SubsystemTrace(exampleCtx, "my-subsystem", "example log message", map[string]any{
 		"k1": "v1 plus some text",
 		"k2": "v2 plus more text",
 	})
@@ -238,7 +238,7 @@ func ExampleSubsystemMaskAllFieldValuesStrings() {
 
 	// all messages logged with exampleCtx will now have field values equal
 	// the above strings, replaced with ***
-	SubsystemTrace(exampleCtx, "my-subsystem", "example log message", map[string]interface{}{
+	SubsystemTrace(exampleCtx, "my-subsystem", "example log message", map[string]any{
 		"k1": "v1 plus some text",
 		"k2": "v2 plus more text",
 	})
@@ -306,7 +306,7 @@ func ExampleSubsystemOmitLogWithFieldKeys() {
 	exampleCtx = SubsystemOmitLogWithFieldKeys(exampleCtx, "my-subsystem", "field1")
 
 	// all messages logged with exampleCtx and using field1 will be omitted
-	SubsystemTrace(exampleCtx, "my-subsystem", "example log message", map[string]interface{}{
+	SubsystemTrace(exampleCtx, "my-subsystem", "example log message", map[string]any{
 		"field1": 123,
 		"field2": 456,
 	})
@@ -375,7 +375,7 @@ func ExampleSubsystemMaskLogRegexes() {
 
 	// all messages logged with exampleCtx will now have message content
 	// and field values matching the above regular expressions, replaced with ***
-	SubsystemTrace(exampleCtx, "my-subsystem", "example log message", map[string]interface{}{
+	SubsystemTrace(exampleCtx, "my-subsystem", "example log message", map[string]any{
 		"k1": "v1 plus some text",
 		"k2": "v2 plus more text",
 	})
@@ -400,7 +400,7 @@ func ExampleSubsystemMaskLogStrings() {
 
 	// all messages logged with exampleCtx will now have message content
 	// and field values equal the above strings, replaced with ***
-	SubsystemTrace(exampleCtx, "my-subsystem", "example log message", map[string]interface{}{
+	SubsystemTrace(exampleCtx, "my-subsystem", "example log message", map[string]any{
 		"k1": "v1 plus some text",
 		"k2": "v2 plus more text",
 	})
@@ -424,7 +424,7 @@ func ExampleSubsystemIsTrace() {
 
 	// use SubsystemIsTrace to skip building fields when trace logging is not enabled
 	if SubsystemIsTrace(exampleCtx, "my-subsystem") {
-		fields := map[string]interface{}{
+		fields := map[string]any{
 			"computed-key": "computed-value",
 		}
 		SubsystemTrace(exampleCtx, "my-subsystem", "hello, world", fields)

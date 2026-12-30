@@ -84,7 +84,7 @@ func NewSubsystem(ctx context.Context, subsystem string, options ...logging.Opti
 //
 // In case of the same key is used multiple times (i.e. key collision),
 // the last one set is the one that gets persisted and then outputted with the logs.
-func SubsystemSetField(ctx context.Context, subsystem, key string, value interface{}) context.Context {
+func SubsystemSetField(ctx context.Context, subsystem, key string, value any) context.Context {
 	lOpts := logging.GetProviderSubsystemTFLoggerOpts(ctx, subsystem)
 
 	// Copy to prevent slice/map aliasing issues.
@@ -99,7 +99,7 @@ func SubsystemSetField(ctx context.Context, subsystem, key string, value interfa
 // fields in the log output. Fields are shallow merged with any defined on the
 // subsystem logger, e.g. by the `SubsystemSetField()` function, and across
 // multiple maps.
-func SubsystemTrace(ctx context.Context, subsystem, msg string, additionalFields ...map[string]interface{}) {
+func SubsystemTrace(ctx context.Context, subsystem, msg string, additionalFields ...map[string]any) {
 	logger := logging.GetProviderSubsystemLogger(ctx, subsystem)
 	if logger == nil {
 		if logging.GetProviderRootLogger(ctx) == nil {
@@ -124,7 +124,7 @@ func SubsystemTrace(ctx context.Context, subsystem, msg string, additionalFields
 // fields in the log output. Fields are shallow merged with any defined on the
 // subsystem logger, e.g. by the `SubsystemSetField()` function, and across
 // multiple maps.
-func SubsystemDebug(ctx context.Context, subsystem, msg string, additionalFields ...map[string]interface{}) {
+func SubsystemDebug(ctx context.Context, subsystem, msg string, additionalFields ...map[string]any) {
 	logger := logging.GetProviderSubsystemLogger(ctx, subsystem)
 	if logger == nil {
 		if logging.GetProviderRootLogger(ctx) == nil {
@@ -149,7 +149,7 @@ func SubsystemDebug(ctx context.Context, subsystem, msg string, additionalFields
 // fields in the log output. Fields are shallow merged with any defined on the
 // subsystem logger, e.g. by the `SubsystemSetField()` function, and across
 // multiple maps.
-func SubsystemInfo(ctx context.Context, subsystem, msg string, additionalFields ...map[string]interface{}) {
+func SubsystemInfo(ctx context.Context, subsystem, msg string, additionalFields ...map[string]any) {
 	logger := logging.GetProviderSubsystemLogger(ctx, subsystem)
 	if logger == nil {
 		if logging.GetProviderRootLogger(ctx) == nil {
@@ -174,7 +174,7 @@ func SubsystemInfo(ctx context.Context, subsystem, msg string, additionalFields 
 // fields in the log output. Fields are shallow merged with any defined on the
 // subsystem logger, e.g. by the `SubsystemSetField()` function, and across
 // multiple maps.
-func SubsystemWarn(ctx context.Context, subsystem, msg string, additionalFields ...map[string]interface{}) {
+func SubsystemWarn(ctx context.Context, subsystem, msg string, additionalFields ...map[string]any) {
 	logger := logging.GetProviderSubsystemLogger(ctx, subsystem)
 	if logger == nil {
 		if logging.GetProviderRootLogger(ctx) == nil {
@@ -199,7 +199,7 @@ func SubsystemWarn(ctx context.Context, subsystem, msg string, additionalFields 
 // fields in the log output. Fields are shallow merged with any defined on the
 // subsystem logger, e.g. by the `SubsystemSetField()` function, and across
 // multiple maps.
-func SubsystemError(ctx context.Context, subsystem, msg string, additionalFields ...map[string]interface{}) {
+func SubsystemError(ctx context.Context, subsystem, msg string, additionalFields ...map[string]any) {
 	logger := logging.GetProviderSubsystemLogger(ctx, subsystem)
 	if logger == nil {
 		if logging.GetProviderRootLogger(ctx) == nil {
