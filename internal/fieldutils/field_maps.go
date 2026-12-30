@@ -10,10 +10,14 @@ package fieldutils
 // the last one to set that key will have the corresponding value
 // persisted.
 func MergeFieldMaps(maps ...map[string]interface{}) map[string]interface{} {
-	// Pre-allocate a map to merge all the maps into,
-	// that has at least the capacity equivalent to the number
-	// of maps to merge
-	result := make(map[string]interface{}, len(maps))
+	// Pre-allocate a map to merge all the maps into, with enough capacity
+	// for all entries. Key collisions may leave some capacity unused.
+	capacity := 0
+	for _, m := range maps {
+		capacity += len(m)
+	}
+
+	result := make(map[string]interface{}, capacity)
 
 	// Merge all the maps into one;
 	// in case of clash, only the last key is preserved
