@@ -1,0 +1,5 @@
+kind: BUG FIXES
+body: 'tflog+tfsdklog: Prevented subsystem logger context keys from colliding with logger option keys, which could silently disable field and message masking'
+time: 2026-12-30T14:00:30Z
+custom:
+  Issue: "317"

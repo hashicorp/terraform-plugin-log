@@ -16,84 +16,101 @@ const (
 	DefaultSDKRootLoggerName string = "sdk"
 )
 
-// loggerKey defines context keys for locating loggers in context.Context
-// it's a private type to make sure no other packages can override the key
-type loggerKey string
+// loggerKey defines context keys for locating loggers in context.Context.
+// It is a private struct type so no other packages can collide with these
+// keys. The separate kind and name fields keep subsystem keys distinct from
+// root logger options, even when a subsystem name contains a key suffix.
+type loggerKey struct {
+	scope string
+	kind  string
+	name  string
+}
 
 const (
+	loggerScopeProvider = "provider"
+	loggerScopeSDK      = "sdk"
+	loggerScopeSink     = "sink"
+
+	loggerKindRoot        = "root"
+	loggerKindRootOptions = "root-options"
+	loggerKindSink        = "sink"
+	loggerKindSinkOptions = "sink-options"
+	loggerKindSubsystem   = "subsystem"
+
+	// TFLoggerOpts is the key kind used for LoggerOpts values stored in a
+	// context.Context. Only some LoggerOpts require to be stored this way,
+	// while others use the underlying *hclog.LoggerOptions of hclog.Logger.
+	TFLoggerOpts = "tf-logger-opts"
+
+	loggerKindSubsystemTFLoggerOpts = "subsystem-" + TFLoggerOpts
+)
+
+var (
 	// ProviderRootLoggerKey is the loggerKey that will hold the root
 	// logger for writing logs from within provider code.
-	ProviderRootLoggerKey loggerKey = "provider"
+	ProviderRootLoggerKey = loggerKey{scope: loggerScopeProvider, kind: loggerKindRoot}
 
 	// ProviderRootLoggerOptionsKey is the loggerKey that will hold the root
 	// logger options when the root provider logger is created. This is to
 	// assist creating subsystem loggers, as most options cannot be fetched and
 	// a logger does not provide set methods for these options.
-	ProviderRootLoggerOptionsKey loggerKey = "provider-options"
+	ProviderRootLoggerOptionsKey = loggerKey{scope: loggerScopeProvider, kind: loggerKindRootOptions}
 
 	// SDKRootLoggerKey is the loggerKey that will hold the root logger for
 	// writing logs from with SDKs.
-	SDKRootLoggerKey loggerKey = "sdk"
+	SDKRootLoggerKey = loggerKey{scope: loggerScopeSDK, kind: loggerKindRoot}
 
 	// SDKRootLoggerOptionsKey is the loggerKey that will hold the root
 	// logger options when the SDK provider logger is created. This is to
 	// assist creating subsystem loggers, as most options cannot be fetched and
 	// a logger does not provide set methods for these options.
-	SDKRootLoggerOptionsKey loggerKey = "sdk-options"
+	SDKRootLoggerOptionsKey = loggerKey{scope: loggerScopeSDK, kind: loggerKindRootOptions}
 
 	// SinkKey is the loggerKey that will hold the logging sink used for
 	// test frameworks.
-	SinkKey loggerKey = ""
+	SinkKey = loggerKey{scope: loggerScopeSink, kind: loggerKindSink}
 
 	// SinkOptionsKey is the loggerKey that will hold the sink
 	// logger options when the SDK provider logger is created. This is to
 	// assist creating subsystem loggers, as most options cannot be fetched and
 	// a logger does not provide set methods for these options.
-	SinkOptionsKey loggerKey = "sink-options"
-
-	// TFLoggerOpts is the loggerKey that will hold the LoggerOpts associated
-	// with the provider root logger (at `provider.tf-logger-opts`), and the
-	// provider sub-system logger (at `provider.SUBSYSTEM.tf-logger-opts`),
-	// in the context.Context.
-	// Note that only some LoggerOpts require to be stored this way,
-	// while others use the underlying *hclog.LoggerOptions of hclog.Logger.
-	TFLoggerOpts loggerKey = "tf-logger-opts"
+	SinkOptionsKey = loggerKey{scope: loggerScopeSink, kind: loggerKindSinkOptions}
 )
 
 // providerSubsystemLoggerKey is the loggerKey that will hold the subsystem logger
 // for writing logs from within a provider subsystem.
 func providerSubsystemLoggerKey(subsystem string) loggerKey {
-	return ProviderRootLoggerKey + loggerKey("."+subsystem)
+	return loggerKey{scope: loggerScopeProvider, kind: loggerKindSubsystem, name: subsystem}
 }
 
 // providerRootTFLoggerOptsKey is the loggerKey that will hold
 // the LoggerOpts of the provider.
 func providerRootTFLoggerOptsKey() loggerKey {
-	return ProviderRootLoggerKey + "." + TFLoggerOpts
+	return loggerKey{scope: loggerScopeProvider, kind: TFLoggerOpts}
 }
 
-// providerRootTFLoggerOptsKey is the loggerKey that will hold
+// providerSubsystemTFLoggerOptsKey is the loggerKey that will hold
 // the LoggerOpts of a provider subsystem.
 func providerSubsystemTFLoggerOptsKey(subsystem string) loggerKey {
-	return providerSubsystemLoggerKey(subsystem) + "." + TFLoggerOpts
+	return loggerKey{scope: loggerScopeProvider, kind: loggerKindSubsystemTFLoggerOpts, name: subsystem}
 }
 
-// providerSubsystemLoggerKey is the loggerKey that will hold the subsystem logger
+// sdkSubsystemLoggerKey is the loggerKey that will hold the subsystem logger
 // for writing logs from within an SDK subsystem.
 func sdkSubsystemLoggerKey(subsystem string) loggerKey {
-	return SDKRootLoggerKey + loggerKey("."+subsystem)
+	return loggerKey{scope: loggerScopeSDK, kind: loggerKindSubsystem, name: subsystem}
 }
 
 // sdkRootTFLoggerOptsKey is the loggerKey that will hold
 // the LoggerOpts of the SDK.
 func sdkRootTFLoggerOptsKey() loggerKey {
-	return SDKRootLoggerKey + "." + TFLoggerOpts
+	return loggerKey{scope: loggerScopeSDK, kind: TFLoggerOpts}
 }
 
 // sdkSubsystemTFLoggerOptsKey is the loggerKey that will hold
 // the LoggerOpts of an SDK subsystem.
 func sdkSubsystemTFLoggerOptsKey(subsystem string) loggerKey {
-	return sdkSubsystemLoggerKey(subsystem) + "." + TFLoggerOpts
+	return loggerKey{scope: loggerScopeSDK, kind: loggerKindSubsystemTFLoggerOpts, name: subsystem}
 }
 
 var (
