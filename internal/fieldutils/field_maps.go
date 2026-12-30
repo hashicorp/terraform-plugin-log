@@ -3,13 +3,15 @@
 
 package fieldutils
 
+import maps0 "maps"
+
 // MergeFieldMaps takes a slice of field maps,
 // and merges all the key/value pairs into a new single field map.
 //
 // Input order matters: in case two or more maps use the same key,
 // the last one to set that key will have the corresponding value
 // persisted.
-func MergeFieldMaps(maps ...map[string]interface{}) map[string]interface{} {
+func MergeFieldMaps(maps ...map[string]any) map[string]any {
 	// Pre-allocate a map to merge all the maps into, with enough capacity
 	// for all entries. Key collisions may leave some capacity unused.
 	capacity := 0
@@ -17,14 +19,12 @@ func MergeFieldMaps(maps ...map[string]interface{}) map[string]interface{} {
 		capacity += len(m)
 	}
 
-	result := make(map[string]interface{}, capacity)
+	result := make(map[string]any, capacity)
 
 	// Merge all the maps into one;
 	// in case of clash, only the last key is preserved
 	for _, m := range maps {
-		for k, v := range m {
-			result[k] = v
-		}
+		maps0.Copy(result, m)
 	}
 
 	return result
@@ -32,7 +32,7 @@ func MergeFieldMaps(maps ...map[string]interface{}) map[string]interface{} {
 
 // FieldMapsToKeys will extract all the field maps keys, avoiding repetitions
 // in case two or more maps contained the same key.
-func FieldMapsToKeys(maps ...map[string]interface{}) []string {
+func FieldMapsToKeys(maps ...map[string]any) []string {
 	switch len(maps) {
 	case 0:
 		return nil

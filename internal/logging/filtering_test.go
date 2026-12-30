@@ -21,13 +21,13 @@ func TestShouldOmit(t *testing.T) {
 	testCases := map[string]struct {
 		lOpts          logging.LoggerOpts
 		msg            string
-		fieldMaps      []map[string]interface{}
+		fieldMaps      []map[string]any
 		expectedToOmit bool
 	}{
 		"empty-opts": {
 			lOpts: logging.LoggerOpts{},
 			msg:   testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -40,7 +40,7 @@ func TestShouldOmit(t *testing.T) {
 				OmitLogWithFieldKeys: []string{"k2"},
 			},
 			msg: testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -53,7 +53,7 @@ func TestShouldOmit(t *testing.T) {
 				OmitLogWithFieldKeys: []string{"K2"},
 			},
 			msg: testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -66,7 +66,7 @@ func TestShouldOmit(t *testing.T) {
 				OmitLogWithFieldKeys: []string{"k3"},
 			},
 			msg: testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -79,7 +79,7 @@ func TestShouldOmit(t *testing.T) {
 				OmitLogWithMessageRegexes: []*regexp.Regexp{regexp.MustCompile("(?i)(foo|bar)")},
 			},
 			msg: testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -92,7 +92,7 @@ func TestShouldOmit(t *testing.T) {
 				OmitLogWithMessageRegexes: []*regexp.Regexp{regexp.MustCompile("(foo|bar)")},
 			},
 			msg: testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -122,21 +122,21 @@ func TestApplyMask(t *testing.T) {
 	testCases := map[string]struct {
 		lOpts             logging.LoggerOpts
 		msg               string
-		fieldMaps         []map[string]interface{}
+		fieldMaps         []map[string]any
 		expectedMsg       string
-		expectedFieldMaps []map[string]interface{}
+		expectedFieldMaps []map[string]any
 	}{
 		"empty-opts": {
 			lOpts: logging.LoggerOpts{},
 			msg:   testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			expectedMsg: "System FOO has caused error BAR because of incorrectly configured BAZ",
-			expectedFieldMaps: []map[string]interface{}{
+			expectedFieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -148,14 +148,14 @@ func TestApplyMask(t *testing.T) {
 				MaskFieldValuesWithFieldKeys: []string{"k2"},
 			},
 			msg: testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			expectedMsg: "System FOO has caused error BAR because of incorrectly configured BAZ",
-			expectedFieldMaps: []map[string]interface{}{
+			expectedFieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "***",
@@ -167,14 +167,14 @@ func TestApplyMask(t *testing.T) {
 				MaskFieldValuesWithFieldKeys: []string{"K2"},
 			},
 			msg: testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			expectedMsg: "System FOO has caused error BAR because of incorrectly configured BAZ",
-			expectedFieldMaps: []map[string]interface{}{
+			expectedFieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -186,14 +186,14 @@ func TestApplyMask(t *testing.T) {
 				MaskMessageRegexes: []*regexp.Regexp{regexp.MustCompile("(?i)(foo|bar)")},
 			},
 			msg: testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			expectedMsg: "System *** has caused error *** because of incorrectly configured BAZ",
-			expectedFieldMaps: []map[string]interface{}{
+			expectedFieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -205,14 +205,14 @@ func TestApplyMask(t *testing.T) {
 				MaskMessageRegexes: []*regexp.Regexp{regexp.MustCompile("incorrectly configured BAZ")},
 			},
 			msg: testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			expectedMsg: "System FOO has caused error BAR because of ***",
-			expectedFieldMaps: []map[string]interface{}{
+			expectedFieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
@@ -229,14 +229,14 @@ func TestApplyMask(t *testing.T) {
 				},
 			},
 			msg: testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1 with some extra text",
 					"k2": "v2 with more extra text",
 				},
 			},
 			expectedMsg: "System FOO has caused error BAR because of ***",
-			expectedFieldMaps: []map[string]interface{}{
+			expectedFieldMaps: []map[string]any{
 				{
 					"k1": "*** with some extra text",
 					"k2": "*** with more extra text",
@@ -249,14 +249,14 @@ func TestApplyMask(t *testing.T) {
 				MaskAllFieldValuesStrings: []string{"v1", "v2"},
 			},
 			msg: testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1 with some extra text",
 					"k2": "v2 with more extra text",
 				},
 			},
 			expectedMsg: "System *** has caused error *** because of incorrectly configured ***",
-			expectedFieldMaps: []map[string]interface{}{
+			expectedFieldMaps: []map[string]any{
 				{
 					"k1": "*** with some extra text",
 					"k2": "*** with more extra text",
@@ -269,14 +269,14 @@ func TestApplyMask(t *testing.T) {
 				MaskFieldValuesWithFieldKeys: []string{"k1", "k2"},
 			},
 			msg: testLogMsg,
-			fieldMaps: []map[string]interface{}{
+			fieldMaps: []map[string]any{
 				{
 					"k1": "v1",
 					"k2": "v2",
 				},
 			},
 			expectedMsg: "System FOO has caused error BAR because of ***",
-			expectedFieldMaps: []map[string]interface{}{
+			expectedFieldMaps: []map[string]any{
 				{
 					"k1": "***",
 					"k2": "***",
@@ -309,21 +309,21 @@ func TestOmitOrMask(t *testing.T) {
 
 	testCases := map[string]struct {
 		lOpts            logging.LoggerOpts
-		additionalFields map[string]interface{}
-		expectedFields   map[string]interface{}
+		additionalFields map[string]any
+		expectedFields   map[string]any
 	}{
 		"mask-field-values-with-field-keys": {
 			lOpts: logging.LoggerOpts{
-				Fields: map[string]interface{}{
+				Fields: map[string]any{
 					"k1": "v1",
 					"k2": "v2",
 				},
 				MaskFieldValuesWithFieldKeys: []string{"k1", "k3"},
 			},
-			additionalFields: map[string]interface{}{
+			additionalFields: map[string]any{
 				"k3": "v3",
 			},
-			expectedFields: map[string]interface{}{
+			expectedFields: map[string]any{
 				"k1": "***",
 				"k2": "v2",
 				"k3": "***",
@@ -331,7 +331,7 @@ func TestOmitOrMask(t *testing.T) {
 		},
 		"mask-all-field-values-regexes": {
 			lOpts: logging.LoggerOpts{
-				Fields: map[string]interface{}{
+				Fields: map[string]any{
 					"k1": "v1",
 					"k2": "v2",
 				},
@@ -339,10 +339,10 @@ func TestOmitOrMask(t *testing.T) {
 					regexp.MustCompile("v1|v3"),
 				},
 			},
-			additionalFields: map[string]interface{}{
+			additionalFields: map[string]any{
 				"k3": "v3",
 			},
-			expectedFields: map[string]interface{}{
+			expectedFields: map[string]any{
 				"k1": "***",
 				"k2": "v2",
 				"k3": "***",
@@ -350,16 +350,16 @@ func TestOmitOrMask(t *testing.T) {
 		},
 		"mask-all-field-values-strings": {
 			lOpts: logging.LoggerOpts{
-				Fields: map[string]interface{}{
+				Fields: map[string]any{
 					"k1": "v1",
 					"k2": "v2",
 				},
 				MaskAllFieldValuesStrings: []string{"v1", "v3"},
 			},
-			additionalFields: map[string]interface{}{
+			additionalFields: map[string]any{
 				"k3": "v3",
 			},
-			expectedFields: map[string]interface{}{
+			expectedFields: map[string]any{
 				"k1": "***",
 				"k2": "v2",
 				"k3": "***",
@@ -378,13 +378,13 @@ func TestOmitOrMask(t *testing.T) {
 			expectedAdditionalFields := maps.Clone(testCase.additionalFields)
 			msg := testLogMsg
 
-			gotArgs, gotOmit := logging.OmitOrMask(testCase.lOpts, &msg, []map[string]interface{}{testCase.additionalFields})
+			gotArgs, gotOmit := logging.OmitOrMask(testCase.lOpts, &msg, []map[string]any{testCase.additionalFields})
 
 			if gotOmit {
 				t.Fatal("unexpected log omission")
 			}
 
-			gotFields := make(map[string]interface{}, len(gotArgs)/2)
+			gotFields := make(map[string]any, len(gotArgs)/2)
 
 			for i := 0; i+1 < len(gotArgs); i += 2 {
 				key, ok := gotArgs[i].(string)

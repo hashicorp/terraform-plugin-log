@@ -51,7 +51,7 @@ func ExampleTrace() {
 	exampleCtx := getExampleContext()
 
 	// non-example-setup code begins here
-	Trace(exampleCtx, "hello, world", map[string]interface{}{
+	Trace(exampleCtx, "hello, world", map[string]any{
 		"foo":    123,
 		"colors": []string{"red", "blue", "green"},
 	})
@@ -71,7 +71,7 @@ func ExampleDebug() {
 	exampleCtx := getExampleContext()
 
 	// non-example-setup code begins here
-	Debug(exampleCtx, "hello, world", map[string]interface{}{
+	Debug(exampleCtx, "hello, world", map[string]any{
 		"foo":    123,
 		"colors": []string{"red", "blue", "green"},
 	})
@@ -91,7 +91,7 @@ func ExampleInfo() {
 	exampleCtx := getExampleContext()
 
 	// non-example-setup code begins here
-	Info(exampleCtx, "hello, world", map[string]interface{}{
+	Info(exampleCtx, "hello, world", map[string]any{
 		"foo":    123,
 		"colors": []string{"red", "blue", "green"},
 	})
@@ -111,7 +111,7 @@ func ExampleWarn() {
 	exampleCtx := getExampleContext()
 
 	// non-example-setup code begins here
-	Warn(exampleCtx, "hello, world", map[string]interface{}{
+	Warn(exampleCtx, "hello, world", map[string]any{
 		"foo":    123,
 		"colors": []string{"red", "blue", "green"},
 	})
@@ -131,7 +131,7 @@ func ExampleError() {
 	exampleCtx := getExampleContext()
 
 	// non-example-setup code begins here
-	Error(exampleCtx, "hello, world", map[string]interface{}{
+	Error(exampleCtx, "hello, world", map[string]any{
 		"foo":    123,
 		"colors": []string{"red", "blue", "green"},
 	})
@@ -154,7 +154,7 @@ func ExampleMaskFieldValuesWithFieldKeys() {
 	exampleCtx = MaskFieldValuesWithFieldKeys(exampleCtx, "field1")
 
 	// all messages logged with exampleCtx will now have field1=***
-	Trace(exampleCtx, "example log message", map[string]interface{}{
+	Trace(exampleCtx, "example log message", map[string]any{
 		"field1": 123,
 		"field2": 456,
 	})
@@ -178,7 +178,7 @@ func ExampleMaskAllFieldValuesRegexes() {
 
 	// all messages logged with exampleCtx will now have field values matching
 	// the above regular expressions, replaced with ***
-	Trace(exampleCtx, "example log message", map[string]interface{}{
+	Trace(exampleCtx, "example log message", map[string]any{
 		"k1": "v1 plus some text",
 		"k2": "v2 plus more text",
 	})
@@ -202,7 +202,7 @@ func ExampleMaskAllFieldValuesStrings() {
 
 	// all messages logged with exampleCtx will now have field values equal
 	// the above strings, replaced with ***
-	Trace(exampleCtx, "example log message", map[string]interface{}{
+	Trace(exampleCtx, "example log message", map[string]any{
 		"k1": "v1 plus some text",
 		"k2": "v2 plus more text",
 	})
@@ -267,7 +267,7 @@ func ExampleOmitLogWithFieldKeys() {
 	exampleCtx = OmitLogWithFieldKeys(exampleCtx, "field1")
 
 	// all messages logged with exampleCtx and using field1 will be omitted
-	Trace(exampleCtx, "example log message", map[string]interface{}{
+	Trace(exampleCtx, "example log message", map[string]any{
 		"field1": 123,
 		"field2": 456,
 	})
@@ -333,7 +333,7 @@ func ExampleMaskLogRegexes() {
 
 	// all messages logged with exampleCtx will now have message content
 	// and field values matching the above regular expressions, replaced with ***
-	Trace(exampleCtx, "example log message", map[string]interface{}{
+	Trace(exampleCtx, "example log message", map[string]any{
 		"k1": "v1 plus some text",
 		"k2": "v2 plus more text",
 	})
@@ -357,7 +357,7 @@ func ExampleMaskLogStrings() {
 
 	// all messages logged with exampleCtx will now have message content
 	// and field values equal the above strings, replaced with ***
-	Trace(exampleCtx, "example log message", map[string]interface{}{
+	Trace(exampleCtx, "example log message", map[string]any{
 		"k1": "v1 plus some text",
 		"k2": "v2 plus more text",
 	})
@@ -380,7 +380,7 @@ func ExampleIsTrace() {
 
 	// use IsTrace to skip building fields when trace logging is not enabled
 	if IsTrace(exampleCtx) {
-		fields := map[string]interface{}{
+		fields := map[string]any{
 			"computed-key": "computed-value",
 		}
 		Trace(exampleCtx, "hello, world", fields)

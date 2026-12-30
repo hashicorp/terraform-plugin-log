@@ -24,14 +24,14 @@ func TestWithAdditionalLocationOffset(t *testing.T) {
 	testCases := map[string]struct {
 		additionalLocationOffset int
 		logImpl                  func(context.Context)
-		expectedOutput           []map[string]interface{}
+		expectedOutput           []map[string]any
 	}{
 		"0-no-helper": {
 			additionalLocationOffset: 0,
 			logImpl: func(ctx context.Context) {
 				tflog.SubsystemTrace(ctx, testSubsystem, "test message")
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					// Caller line (number after colon) should match
 					// tflog.SubsystemTrace() line in test case implementation.
@@ -47,7 +47,7 @@ func TestWithAdditionalLocationOffset(t *testing.T) {
 			logImpl: func(ctx context.Context) {
 				testSubsystemTraceHelper(ctx, "test message")
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					// Caller line (number after colon) should match
 					// tflog.SubsystemTrace() line in testSubsystemTraceHelper
@@ -64,7 +64,7 @@ func TestWithAdditionalLocationOffset(t *testing.T) {
 			logImpl: func(ctx context.Context) {
 				testSubsystemTraceHelper(ctx, "test message")
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					// Caller line (number after colon) should match
 					// testSubsystemTraceHelper() line in test case
@@ -127,16 +127,16 @@ func TestWithRootFields(t *testing.T) {
 
 	testCases := map[string]struct {
 		logMessage      string
-		rootFields      map[string]interface{}
-		subsystemFields map[string]interface{}
-		expectedOutput  []map[string]interface{}
+		rootFields      map[string]any
+		subsystemFields map[string]any
+		expectedOutput  []map[string]any
 	}{
 		"no-root-log-fields": {
-			subsystemFields: map[string]interface{}{
+			subsystemFields: map[string]any{
 				"test-subsystem-key": "test-subsystem-value",
 			},
 			logMessage: "test message",
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":             "trace",
 					"@message":           "test message",
@@ -146,14 +146,14 @@ func TestWithRootFields(t *testing.T) {
 			},
 		},
 		"with-root-log-fields": {
-			subsystemFields: map[string]interface{}{
+			subsystemFields: map[string]any{
 				"test-subsystem-key": "test-subsystem-value",
 			},
 			logMessage: "test message",
-			rootFields: map[string]interface{}{
+			rootFields: map[string]any{
 				"test-root-key": "test-root-value",
 			},
-			expectedOutput: []map[string]interface{}{
+			expectedOutput: []map[string]any{
 				{
 					"@level":             "trace",
 					"@message":           "test message",

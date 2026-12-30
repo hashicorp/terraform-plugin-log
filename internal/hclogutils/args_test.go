@@ -15,29 +15,29 @@ func TestFieldMapsToArgs(t *testing.T) {
 	t.Parallel()
 
 	testCases := map[string]struct {
-		maps         []map[string]interface{}
-		expectedArgs []interface{}
+		maps         []map[string]any
+		expectedArgs []any
 	}{
 		"nil": {
 			maps:         nil,
 			expectedArgs: nil,
 		},
 		"map-single": {
-			maps: []map[string]interface{}{
+			maps: []map[string]any{
 				{
 					"map1-key1": "map1-value1",
 					"map1-key2": "map1-value2",
 					"map1-key3": "map1-value3",
 				},
 			},
-			expectedArgs: []interface{}{
+			expectedArgs: []any{
 				"map1-key1", "map1-value1",
 				"map1-key2", "map1-value2",
 				"map1-key3", "map1-value3",
 			},
 		},
 		"map-multiple-different-keys": {
-			maps: []map[string]interface{}{
+			maps: []map[string]any{
 				{
 					"map1-key1": "map1-value1",
 					"map1-key2": "map1-value2",
@@ -49,7 +49,7 @@ func TestFieldMapsToArgs(t *testing.T) {
 					"map2-key3": "map2-value3",
 				},
 			},
-			expectedArgs: []interface{}{
+			expectedArgs: []any{
 				"map1-key1", "map1-value1",
 				"map1-key2", "map1-value2",
 				"map1-key3", "map1-value3",
@@ -59,7 +59,7 @@ func TestFieldMapsToArgs(t *testing.T) {
 			},
 		},
 		"map-multiple-mixed-keys": {
-			maps: []map[string]interface{}{
+			maps: []map[string]any{
 				{
 					"key1": "map1-value1",
 					"key2": "map1-value2",
@@ -71,7 +71,7 @@ func TestFieldMapsToArgs(t *testing.T) {
 					"key5": "map2-value5",
 				},
 			},
-			expectedArgs: []interface{}{
+			expectedArgs: []any{
 				"key1", "map2-value1",
 				"key2", "map1-value2",
 				"key3", "map1-value3",
@@ -80,7 +80,7 @@ func TestFieldMapsToArgs(t *testing.T) {
 			},
 		},
 		"map-multiple-overlapping-keys": {
-			maps: []map[string]interface{}{
+			maps: []map[string]any{
 				{
 					"key1": "map1-value1",
 					"key2": "map1-value2",
@@ -92,16 +92,16 @@ func TestFieldMapsToArgs(t *testing.T) {
 					"key3": "map2-value3",
 				},
 			},
-			expectedArgs: []interface{}{
+			expectedArgs: []any{
 				"key1", "map2-value1",
 				"key2", "map2-value2",
 				"key3", "map2-value3",
 			},
 		},
 		"map-multiple-overlapping-keys-shallow": {
-			maps: []map[string]interface{}{
+			maps: []map[string]any{
 				{
-					"key1": map[string]interface{}{
+					"key1": map[string]any{
 						"submap-key1": "map1-value1",
 						"submap-key2": "map1-value2",
 						"submap-key3": "map1-value3",
@@ -110,7 +110,7 @@ func TestFieldMapsToArgs(t *testing.T) {
 					"key3": "map1-value3",
 				},
 				{
-					"key1": map[string]interface{}{
+					"key1": map[string]any{
 						"submap-key4": "map2-value4",
 						"submap-key5": "map2-value5",
 						"submap-key6": "map2-value6",
@@ -119,8 +119,8 @@ func TestFieldMapsToArgs(t *testing.T) {
 					"key3": "map2-value3",
 				},
 			},
-			expectedArgs: []interface{}{
-				"key1", map[string]interface{}{
+			expectedArgs: []any{
+				"key1", map[string]any{
 					"submap-key4": "map2-value4",
 					"submap-key5": "map2-value5",
 					"submap-key6": "map2-value6",
@@ -150,7 +150,7 @@ func TestFieldMapsToArgs(t *testing.T) {
 			// This logic is only necessary in this testing as its automatically
 			// handled in go-hclog.
 			gotKeys := make([]string, 0, len(got)/2)
-			gotValues := make(map[string]interface{}, len(got)/2)
+			gotValues := make(map[string]any, len(got)/2)
 
 			for i := 0; i < len(got); i += 2 {
 				//nolint:forcetypeassert // Not needed in test of log mapping
@@ -161,7 +161,7 @@ func TestFieldMapsToArgs(t *testing.T) {
 
 			sort.Strings(gotKeys)
 
-			sortedGot := make([]interface{}, 0, len(got))
+			sortedGot := make([]any, 0, len(got))
 
 			for _, k := range gotKeys {
 				sortedGot = append(sortedGot, k)

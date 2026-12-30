@@ -16,7 +16,7 @@ const logMaskingReplacementString = "***"
 // ShouldOmit takes a log's *string message and slices of fields,
 // and determines, based on the LoggerOpts configuration, if the
 // log should be omitted (i.e. prevent it to be printed on the final writer).
-func (lo LoggerOpts) ShouldOmit(msg *string, fieldMaps ...map[string]interface{}) bool {
+func (lo LoggerOpts) ShouldOmit(msg *string, fieldMaps ...map[string]any) bool {
 	// Omit log if any of the configured keys is found in the given fields
 	if len(lo.OmitLogWithFieldKeys) > 0 {
 		for _, k := range lo.OmitLogWithFieldKeys {
@@ -54,7 +54,7 @@ func (lo LoggerOpts) ShouldOmit(msg *string, fieldMaps ...map[string]interface{}
 // based on the LoggerOpts configuration.
 //
 // Note that the given input is changed-in-place by this method.
-func (lo LoggerOpts) ApplyMask(msg *string, fieldMaps ...map[string]interface{}) {
+func (lo LoggerOpts) ApplyMask(msg *string, fieldMaps ...map[string]any) {
 	// Replace any log field value with the corresponding field key equal to the configured strings
 	if len(lo.MaskFieldValuesWithFieldKeys) > 0 {
 		for _, k := range lo.MaskFieldValuesWithFieldKeys {
@@ -113,8 +113,8 @@ func (lo LoggerOpts) ApplyMask(msg *string, fieldMaps ...map[string]interface{})
 	}
 }
 
-func OmitOrMask(tfLoggerOpts LoggerOpts, msg *string, additionalFields []map[string]interface{}) ([]interface{}, bool) {
-	var additionalFieldsMap map[string]interface{}
+func OmitOrMask(tfLoggerOpts LoggerOpts, msg *string, additionalFields []map[string]any) ([]any, bool) {
+	var additionalFieldsMap map[string]any
 	if len(additionalFields) > 0 {
 		additionalFieldsMap = fieldutils.MergeFieldMaps(additionalFields...)
 	}

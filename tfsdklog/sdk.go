@@ -148,7 +148,7 @@ func NewRootProviderLogger(ctx context.Context, options ...logging.Option) conte
 //
 // In case of the same key is used multiple times (i.e. key collision),
 // the last one set is the one that gets persisted and then outputted with the logs.
-func SetField(ctx context.Context, key string, value interface{}) context.Context {
+func SetField(ctx context.Context, key string, value any) context.Context {
 	lOpts := logging.GetSDKRootTFLoggerOpts(ctx)
 
 	// Copy to prevent slice/map aliasing issues.
@@ -162,7 +162,7 @@ func SetField(ctx context.Context, key string, value interface{}) context.Contex
 // `additionalFields` structured key-value fields in the log output. Fields are
 // shallow merged with any defined on the logger, e.g. by the `SetField()` function,
 // and across multiple maps.
-func Trace(ctx context.Context, msg string, additionalFields ...map[string]interface{}) {
+func Trace(ctx context.Context, msg string, additionalFields ...map[string]any) {
 	logger := logging.GetSDKRootLogger(ctx)
 	if logger == nil {
 		// this essentially should never happen in production the root
@@ -184,7 +184,7 @@ func Trace(ctx context.Context, msg string, additionalFields ...map[string]inter
 // `additionalFields` structured key-value fields in the log output. Fields are
 // shallow merged with any defined on the logger, e.g. by the `SetField()` function,
 // and across multiple maps.
-func Debug(ctx context.Context, msg string, additionalFields ...map[string]interface{}) {
+func Debug(ctx context.Context, msg string, additionalFields ...map[string]any) {
 	logger := logging.GetSDKRootLogger(ctx)
 	if logger == nil {
 		// this essentially should never happen in production the root
@@ -206,7 +206,7 @@ func Debug(ctx context.Context, msg string, additionalFields ...map[string]inter
 // `additionalFields` structured key-value fields in the log output. Fields are
 // shallow merged with any defined on the logger, e.g. by the `SetField()` function,
 // and across multiple maps.
-func Info(ctx context.Context, msg string, additionalFields ...map[string]interface{}) {
+func Info(ctx context.Context, msg string, additionalFields ...map[string]any) {
 	logger := logging.GetSDKRootLogger(ctx)
 	if logger == nil {
 		// this essentially should never happen in production the root
@@ -228,7 +228,7 @@ func Info(ctx context.Context, msg string, additionalFields ...map[string]interf
 // `additionalFields` structured key-value fields in the log output. Fields are
 // shallow merged with any defined on the logger, e.g. by the `SetField()` function,
 // and across multiple maps.
-func Warn(ctx context.Context, msg string, additionalFields ...map[string]interface{}) {
+func Warn(ctx context.Context, msg string, additionalFields ...map[string]any) {
 	logger := logging.GetSDKRootLogger(ctx)
 	if logger == nil {
 		// this essentially should never happen in production the root
@@ -250,7 +250,7 @@ func Warn(ctx context.Context, msg string, additionalFields ...map[string]interf
 // `additionalFields` structured key-value fields in the log output. Fields are
 // shallow merged with any defined on the logger, e.g. by the `SetField()` function,
 // and across multiple maps.
-func Error(ctx context.Context, msg string, additionalFields ...map[string]interface{}) {
+func Error(ctx context.Context, msg string, additionalFields ...map[string]any) {
 	logger := logging.GetSDKRootLogger(ctx)
 	if logger == nil {
 		// this essentially should never happen in production the root

@@ -15,37 +15,37 @@ func TestMergeFieldMaps(t *testing.T) {
 	t.Parallel()
 
 	testCases := map[string]struct {
-		input    []map[string]interface{}
-		expected map[string]interface{}
+		input    []map[string]any
+		expected map[string]any
 	}{
 		"nil": {
 			input:    nil,
-			expected: map[string]interface{}{},
+			expected: map[string]any{},
 		},
 		"empty-maps": {
-			input: []map[string]interface{}{
+			input: []map[string]any{
 				{},
 				{},
 				{},
 			},
-			expected: map[string]interface{}{},
+			expected: map[string]any{},
 		},
 		"single-map": {
-			input: []map[string]interface{}{
+			input: []map[string]any{
 				{
 					"k1": 123,
 					"k2": "two",
 					"k3": 3.45,
 				},
 			},
-			expected: map[string]interface{}{
+			expected: map[string]any{
 				"k1": 123,
 				"k2": "two",
 				"k3": 3.45,
 			},
 		},
 		"multiple-maps": {
-			input: []map[string]interface{}{
+			input: []map[string]any{
 				{
 					"k1": 123,
 					"k2": "two",
@@ -57,7 +57,7 @@ func TestMergeFieldMaps(t *testing.T) {
 					"k6": 6.78,
 				},
 			},
-			expected: map[string]interface{}{
+			expected: map[string]any{
 				"k1": 123,
 				"k2": "two",
 				"k3": 3.45,
@@ -67,7 +67,7 @@ func TestMergeFieldMaps(t *testing.T) {
 			},
 		},
 		"key-collision": {
-			input: []map[string]interface{}{
+			input: []map[string]any{
 				{
 					"k1": 123,
 					"k2": "two",
@@ -82,7 +82,7 @@ func TestMergeFieldMaps(t *testing.T) {
 					"k4": "four",
 				},
 			},
-			expected: map[string]interface{}{
+			expected: map[string]any{
 				"k1": true,
 				"k2": "two",
 				"k3": 6.78,
@@ -110,7 +110,7 @@ func TestFieldMapsToKeys(t *testing.T) {
 	t.Parallel()
 
 	testCases := map[string]struct {
-		maps     []map[string]interface{}
+		maps     []map[string]any
 		expected []string
 	}{
 		"nil": {
@@ -118,7 +118,7 @@ func TestFieldMapsToKeys(t *testing.T) {
 			expected: nil,
 		},
 		"map-single": {
-			maps: []map[string]interface{}{
+			maps: []map[string]any{
 				{
 					"map1-key1": "map1-value1",
 					"map1-key2": "map1-value2",
@@ -132,7 +132,7 @@ func TestFieldMapsToKeys(t *testing.T) {
 			},
 		},
 		"map-multiple-different-keys": {
-			maps: []map[string]interface{}{
+			maps: []map[string]any{
 				{
 					"map1-key1": "map1-value1",
 					"map1-key2": "map1-value2",
@@ -154,7 +154,7 @@ func TestFieldMapsToKeys(t *testing.T) {
 			},
 		},
 		"map-multiple-mixed-keys": {
-			maps: []map[string]interface{}{
+			maps: []map[string]any{
 				{
 					"key1": "map1-value1",
 					"key2": "map1-value2",
@@ -175,7 +175,7 @@ func TestFieldMapsToKeys(t *testing.T) {
 			},
 		},
 		"map-multiple-overlapping-keys": {
-			maps: []map[string]interface{}{
+			maps: []map[string]any{
 				{
 					"key1": "map1-value1",
 					"key2": "map1-value2",
@@ -194,9 +194,9 @@ func TestFieldMapsToKeys(t *testing.T) {
 			},
 		},
 		"map-multiple-overlapping-keys-shallow": {
-			maps: []map[string]interface{}{
+			maps: []map[string]any{
 				{
-					"key1": map[string]interface{}{
+					"key1": map[string]any{
 						"submap-key1": "map1-value1",
 						"submap-key2": "map1-value2",
 						"submap-key3": "map1-value3",
@@ -205,7 +205,7 @@ func TestFieldMapsToKeys(t *testing.T) {
 					"key3": "map1-value3",
 				},
 				{
-					"key1": map[string]interface{}{
+					"key1": map[string]any{
 						"submap-key4": "map2-value4",
 						"submap-key5": "map2-value5",
 						"submap-key6": "map2-value6",
