@@ -40,6 +40,10 @@ func Trace(ctx context.Context, msg string, additionalFields ...map[string]any) 
 		return
 	}
 
+	if !logger.IsTrace() {
+		return
+	}
+
 	additionalArgs, shouldOmit := logging.OmitOrMask(logging.GetProviderRootTFLoggerOpts(ctx), &msg, additionalFields)
 	if shouldOmit {
 		return
@@ -60,6 +64,10 @@ func Debug(ctx context.Context, msg string, additionalFields ...map[string]any) 
 		// by whatever SDK the provider developer is using, so
 		// really this is only likely in unit tests, at most
 		// so just making this a no-op is fine
+		return
+	}
+
+	if !logger.IsDebug() {
 		return
 	}
 
@@ -86,6 +94,10 @@ func Info(ctx context.Context, msg string, additionalFields ...map[string]any) {
 		return
 	}
 
+	if !logger.IsInfo() {
+		return
+	}
+
 	additionalArgs, shouldOmit := logging.OmitOrMask(logging.GetProviderRootTFLoggerOpts(ctx), &msg, additionalFields)
 	if shouldOmit {
 		return
@@ -109,6 +121,10 @@ func Warn(ctx context.Context, msg string, additionalFields ...map[string]any) {
 		return
 	}
 
+	if !logger.IsWarn() {
+		return
+	}
+
 	additionalArgs, shouldOmit := logging.OmitOrMask(logging.GetProviderRootTFLoggerOpts(ctx), &msg, additionalFields)
 	if shouldOmit {
 		return
@@ -129,6 +145,10 @@ func Error(ctx context.Context, msg string, additionalFields ...map[string]any) 
 		// by whatever SDK the provider developer is using, so
 		// really this is only likely in unit tests, at most
 		// so just making this a no-op is fine
+		return
+	}
+
+	if !logger.IsError() {
 		return
 	}
 

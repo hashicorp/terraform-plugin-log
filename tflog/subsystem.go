@@ -111,6 +111,10 @@ func SubsystemTrace(ctx context.Context, subsystem, msg string, additionalFields
 		logger = logging.GetProviderSubsystemLogger(NewSubsystem(ctx, subsystem), subsystem).With("new_logger_warning", logging.NewProviderSubsystemLoggerWarning)
 	}
 
+	if !logger.IsTrace() {
+		return
+	}
+
 	additionalArgs, shouldOmit := logging.OmitOrMask(logging.GetProviderSubsystemTFLoggerOpts(ctx, subsystem), &msg, additionalFields)
 	if shouldOmit {
 		return
@@ -134,6 +138,10 @@ func SubsystemDebug(ctx context.Context, subsystem, msg string, additionalFields
 		}
 		// create a new logger if one doesn't exist
 		logger = logging.GetProviderSubsystemLogger(NewSubsystem(ctx, subsystem), subsystem).With("new_logger_warning", logging.NewProviderSubsystemLoggerWarning)
+	}
+
+	if !logger.IsDebug() {
+		return
 	}
 
 	additionalArgs, shouldOmit := logging.OmitOrMask(logging.GetProviderSubsystemTFLoggerOpts(ctx, subsystem), &msg, additionalFields)
@@ -161,6 +169,10 @@ func SubsystemInfo(ctx context.Context, subsystem, msg string, additionalFields 
 		logger = logging.GetProviderSubsystemLogger(NewSubsystem(ctx, subsystem), subsystem).With("new_logger_warning", logging.NewProviderSubsystemLoggerWarning)
 	}
 
+	if !logger.IsInfo() {
+		return
+	}
+
 	additionalArgs, shouldOmit := logging.OmitOrMask(logging.GetProviderSubsystemTFLoggerOpts(ctx, subsystem), &msg, additionalFields)
 	if shouldOmit {
 		return
@@ -186,6 +198,10 @@ func SubsystemWarn(ctx context.Context, subsystem, msg string, additionalFields 
 		logger = logging.GetProviderSubsystemLogger(NewSubsystem(ctx, subsystem), subsystem).With("new_logger_warning", logging.NewProviderSubsystemLoggerWarning)
 	}
 
+	if !logger.IsWarn() {
+		return
+	}
+
 	additionalArgs, shouldOmit := logging.OmitOrMask(logging.GetProviderSubsystemTFLoggerOpts(ctx, subsystem), &msg, additionalFields)
 	if shouldOmit {
 		return
@@ -209,6 +225,10 @@ func SubsystemError(ctx context.Context, subsystem, msg string, additionalFields
 		}
 		// create a new logger if one doesn't exist
 		logger = logging.GetProviderSubsystemLogger(NewSubsystem(ctx, subsystem), subsystem).With("new_logger_warning", logging.NewProviderSubsystemLoggerWarning)
+	}
+
+	if !logger.IsError() {
+		return
 	}
 
 	additionalArgs, shouldOmit := logging.OmitOrMask(logging.GetProviderSubsystemTFLoggerOpts(ctx, subsystem), &msg, additionalFields)
