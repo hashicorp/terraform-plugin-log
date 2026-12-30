@@ -5,6 +5,7 @@ package tfsdklog
 
 import (
 	"sync"
+	"sync/atomic"
 
 	"github.com/hashicorp/go-hclog"
 )
@@ -20,11 +21,9 @@ var (
 	// effect the inflight requests and should not be an overall performance
 	// concern in the case of this level causing more context checks until the
 	// request is over.
-	rootLevel hclog.Level = hclog.NoLevel
-
-	// rootLevelMutex is a read-write mutex that protects rootLevel from
-	// triggering the data race detector.
-	rootLevelMutex = sync.RWMutex{}
+	//
+	// The zero value is hclog.NoLevel.
+	rootLevel atomic.Int32
 
 	// subsystemLevels stores the effective level of all subsystem SDK loggers
 	// during NewSubsystem where the value is deterministically chosen based on
@@ -85,11 +84,7 @@ func subsystemIsOff(subsystem string) bool {
 // given level. This is performed outside the context-based logger for
 // performance.
 func rootWouldLog(level hclog.Level) bool {
-	rootLevelMutex.RLock()
-
-	setLevel := rootLevel
-
-	rootLevelMutex.RUnlock()
+	setLevel := hclog.Level(rootLevel.Load())
 
 	return wouldLog(setLevel, level)
 }

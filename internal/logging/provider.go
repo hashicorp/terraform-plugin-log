@@ -90,7 +90,7 @@ func SetProviderSubsystemLogger(ctx context.Context, subsystem string, logger hc
 // GetProviderRootTFLoggerOpts retrieves the LoggerOpts of the provider root logger.
 // The value is stored in the context.Context: if none is found, a new one will be created.
 func GetProviderRootTFLoggerOpts(ctx context.Context) LoggerOpts {
-	lOpts, ok := ctx.Value(providerRootTFLoggerOptsKey()).(LoggerOpts)
+	lOpts, ok := ctx.Value(providerRootTFLoggerOptsKey).(LoggerOpts)
 	if !ok {
 		lOpts = LoggerOpts{}
 	}
@@ -100,7 +100,7 @@ func GetProviderRootTFLoggerOpts(ctx context.Context) LoggerOpts {
 
 // SetProviderRootTFLoggerOpts sets the LoggerOpts of the provider root logger, in the context.
 func SetProviderRootTFLoggerOpts(ctx context.Context, lOpts LoggerOpts) context.Context {
-	return context.WithValue(ctx, providerRootTFLoggerOptsKey(), lOpts)
+	return context.WithValue(ctx, providerRootTFLoggerOptsKey, lOpts)
 }
 
 // GetProviderSubsystemTFLoggerOpts retrieves the LoggerOpts of the logger for the named provider subsystem.

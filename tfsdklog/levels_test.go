@@ -35,11 +35,7 @@ func TestRootWouldLog(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 
-			rootLevelMutex.Lock()
-
-			rootLevel = testCase.rootLevel
-
-			rootLevelMutex.Unlock()
+			rootLevel.Store(int32(testCase.rootLevel))
 
 			got := rootWouldLog(testCase.checkLevel)
 

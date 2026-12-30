@@ -482,11 +482,13 @@ func SubsystemMaskMessageStrings(ctx context.Context, subsystem string, matching
 // SubsystemMaskLogRegexes is a shortcut to invoke SubsystemMaskMessageRegexes and SubsystemMaskAllFieldValuesRegexes using the same input.
 // Refer to those functions for details.
 func SubsystemMaskLogRegexes(ctx context.Context, subsystem string, expressions ...*regexp.Regexp) context.Context {
-	return SubsystemMaskMessageRegexes(SubsystemMaskAllFieldValuesRegexes(ctx, subsystem, expressions...), subsystem, expressions...)
+	lOpts := logging.GetProviderSubsystemTFLoggerOpts(ctx, subsystem)
+	return logging.SetProviderSubsystemTFLoggerOpts(ctx, subsystem, maskLogRegexes(lOpts, expressions...))
 }
 
 // SubsystemMaskLogStrings is a shortcut to invoke SubsystemMaskMessageStrings and SubsystemMaskAllFieldValuesStrings using the same input.
 // Refer to those functions for details.
 func SubsystemMaskLogStrings(ctx context.Context, subsystem string, matchingStrings ...string) context.Context {
-	return SubsystemMaskMessageStrings(SubsystemMaskAllFieldValuesStrings(ctx, subsystem, matchingStrings...), subsystem, matchingStrings...)
+	lOpts := logging.GetProviderSubsystemTFLoggerOpts(ctx, subsystem)
+	return logging.SetProviderSubsystemTFLoggerOpts(ctx, subsystem, maskLogStrings(lOpts, matchingStrings...))
 }
