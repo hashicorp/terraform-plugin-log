@@ -1,0 +1,5 @@
+kind: ENHANCEMENTS
+body: 'tflog+tfsdklog: Improved performance of disabled log calls by skipping omission and masking work'
+time: 2026-12-30T15:45:00Z
+custom:
+  Issue: "321"
