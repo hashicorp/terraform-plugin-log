@@ -63,7 +63,7 @@ func SetSDKRootLoggerOptions(ctx context.Context, loggerOptions *hclog.LoggerOpt
 // GetSDKRootTFLoggerOpts retrieves the LoggerOpts of the SDK root logger.
 // The value is stored in the context.Context: if none is found, a new one will be created.
 func GetSDKRootTFLoggerOpts(ctx context.Context) LoggerOpts {
-	lOpts, ok := ctx.Value(sdkRootTFLoggerOptsKey()).(LoggerOpts)
+	lOpts, ok := ctx.Value(sdkRootTFLoggerOptsKey).(LoggerOpts)
 	if !ok {
 		lOpts = LoggerOpts{}
 	}
@@ -73,7 +73,7 @@ func GetSDKRootTFLoggerOpts(ctx context.Context) LoggerOpts {
 
 // SetSDKRootTFLoggerOpts sets the LoggerOpts of the SDK root logger, in the context.
 func SetSDKRootTFLoggerOpts(ctx context.Context, lOpts LoggerOpts) context.Context {
-	return context.WithValue(ctx, sdkRootTFLoggerOptsKey(), lOpts)
+	return context.WithValue(ctx, sdkRootTFLoggerOptsKey, lOpts)
 }
 
 // NewSDKSubsystemLoggerWarning is the text included in log output when a

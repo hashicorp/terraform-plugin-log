@@ -85,9 +85,7 @@ func providerSubsystemLoggerKey(subsystem string) loggerKey {
 
 // providerRootTFLoggerOptsKey is the loggerKey that will hold
 // the LoggerOpts of the provider.
-func providerRootTFLoggerOptsKey() loggerKey {
-	return loggerKey{scope: loggerScopeProvider, kind: TFLoggerOpts}
-}
+var providerRootTFLoggerOptsKey = loggerKey{scope: loggerScopeProvider, kind: TFLoggerOpts}
 
 // providerSubsystemTFLoggerOptsKey is the loggerKey that will hold
 // the LoggerOpts of a provider subsystem.
@@ -103,9 +101,7 @@ func sdkSubsystemLoggerKey(subsystem string) loggerKey {
 
 // sdkRootTFLoggerOptsKey is the loggerKey that will hold
 // the LoggerOpts of the SDK.
-func sdkRootTFLoggerOptsKey() loggerKey {
-	return loggerKey{scope: loggerScopeSDK, kind: TFLoggerOpts}
-}
+var sdkRootTFLoggerOptsKey = loggerKey{scope: loggerScopeSDK, kind: TFLoggerOpts}
 
 // sdkSubsystemTFLoggerOptsKey is the loggerKey that will hold
 // the LoggerOpts of an SDK subsystem.

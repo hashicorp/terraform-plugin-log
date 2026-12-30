@@ -403,11 +403,21 @@ func MaskMessageStrings(ctx context.Context, matchingStrings ...string) context.
 // MaskLogRegexes is a shortcut to invoke MaskMessageRegexes and MaskAllFieldValuesRegexes using the same input.
 // Refer to those functions for details.
 func MaskLogRegexes(ctx context.Context, expressions ...*regexp.Regexp) context.Context {
-	return MaskMessageRegexes(MaskAllFieldValuesRegexes(ctx, expressions...), expressions...)
+	return logging.SetProviderRootTFLoggerOpts(ctx, maskLogRegexes(logging.GetProviderRootTFLoggerOpts(ctx), expressions...))
 }
 
 // MaskLogStrings is a shortcut to invoke MaskMessageStrings and MaskAllFieldValuesStrings using the same input.
 // Refer to those functions for details.
 func MaskLogStrings(ctx context.Context, matchingStrings ...string) context.Context {
-	return MaskMessageStrings(MaskAllFieldValuesStrings(ctx, matchingStrings...), matchingStrings...)
+	return logging.SetProviderRootTFLoggerOpts(ctx, maskLogStrings(logging.GetProviderRootTFLoggerOpts(ctx), matchingStrings...))
+}
+
+func maskLogRegexes(lOpts logging.LoggerOpts, expressions ...*regexp.Regexp) logging.LoggerOpts {
+	lOpts = logging.WithMaskAllFieldValuesRegexes(expressions...)(lOpts.Copy())
+	return logging.WithMaskMessageRegexes(expressions...)(lOpts)
+}
+
+func maskLogStrings(lOpts logging.LoggerOpts, matchingStrings ...string) logging.LoggerOpts {
+	lOpts = logging.WithMaskAllFieldValuesStrings(matchingStrings...)(lOpts.Copy())
+	return logging.WithMaskMessageStrings(matchingStrings...)(lOpts)
 }

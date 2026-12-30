@@ -8,6 +8,7 @@ import (
 	"maps"
 	"os"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/hashicorp/go-hclog"
@@ -174,37 +175,31 @@ type LoggerOpts struct {
 // new context.Context.
 func (o LoggerOpts) Copy() LoggerOpts {
 	result := LoggerOpts{
-		AdditionalLocationOffset:     o.AdditionalLocationOffset,
-		Fields:                       make(map[string]any, len(o.Fields)),
-		IncludeLocation:              o.IncludeLocation,
-		IncludeRootFields:            o.IncludeRootFields,
-		IncludeTime:                  o.IncludeTime,
-		IsLevelFromEnv:               o.IsLevelFromEnv,
-		Level:                        o.Level,
-		MaskAllFieldValuesRegexes:    make([]*regexp.Regexp, len(o.MaskAllFieldValuesRegexes)),
-		MaskAllFieldValuesStrings:    make([]string, len(o.MaskAllFieldValuesStrings)),
-		MaskFieldValuesWithFieldKeys: make([]string, len(o.MaskFieldValuesWithFieldKeys)),
-		MaskMessageRegexes:           make([]*regexp.Regexp, len(o.MaskMessageRegexes)),
-		MaskMessageStrings:           make([]string, len(o.MaskMessageStrings)),
-		Name:                         o.Name,
-		OmitLogWithFieldKeys:         make([]string, len(o.OmitLogWithFieldKeys)),
-		OmitLogWithMessageRegexes:    make([]*regexp.Regexp, len(o.OmitLogWithMessageRegexes)),
-		OmitLogWithMessageStrings:    make([]string, len(o.OmitLogWithMessageStrings)),
-		Output:                       o.Output,
+		AdditionalLocationOffset: o.AdditionalLocationOffset,
+		IncludeLocation:          o.IncludeLocation,
+		IncludeRootFields:        o.IncludeRootFields,
+		IncludeTime:              o.IncludeTime,
+		IsLevelFromEnv:           o.IsLevelFromEnv,
+		Level:                    o.Level,
+		Name:                     o.Name,
+		Output:                   o.Output,
 	}
 
-	// Copy all slice/map contents to prevent leaking memory references
+	// Copy all slice/map contents to prevent leaking memory references.
+	// Skip empty maps/slices to avoid unnecessary allocations.
 	// Reference: https://github.com/hashicorp/terraform-plugin-log/issues/131
-	maps.Copy(result.Fields, o.Fields)
+	if len(o.Fields) > 0 {
+		result.Fields = maps.Clone(o.Fields)
+	}
 
-	copy(result.MaskAllFieldValuesRegexes, o.MaskAllFieldValuesRegexes)
-	copy(result.MaskAllFieldValuesStrings, o.MaskAllFieldValuesStrings)
-	copy(result.MaskFieldValuesWithFieldKeys, o.MaskFieldValuesWithFieldKeys)
-	copy(result.MaskMessageRegexes, o.MaskMessageRegexes)
-	copy(result.MaskMessageStrings, o.MaskMessageStrings)
-	copy(result.OmitLogWithFieldKeys, o.OmitLogWithFieldKeys)
-	copy(result.OmitLogWithMessageRegexes, o.OmitLogWithMessageRegexes)
-	copy(result.OmitLogWithMessageStrings, o.OmitLogWithMessageStrings)
+	result.MaskAllFieldValuesRegexes = slices.Clone(o.MaskAllFieldValuesRegexes)
+	result.MaskAllFieldValuesStrings = slices.Clone(o.MaskAllFieldValuesStrings)
+	result.MaskFieldValuesWithFieldKeys = slices.Clone(o.MaskFieldValuesWithFieldKeys)
+	result.MaskMessageRegexes = slices.Clone(o.MaskMessageRegexes)
+	result.MaskMessageStrings = slices.Clone(o.MaskMessageStrings)
+	result.OmitLogWithFieldKeys = slices.Clone(o.OmitLogWithFieldKeys)
+	result.OmitLogWithMessageRegexes = slices.Clone(o.OmitLogWithMessageRegexes)
+	result.OmitLogWithMessageStrings = slices.Clone(o.OmitLogWithMessageStrings)
 
 	return result
 }

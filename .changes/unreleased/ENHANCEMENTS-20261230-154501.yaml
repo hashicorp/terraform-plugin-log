@@ -1,0 +1,5 @@
+kind: ENHANCEMENTS
+body: 'tflog+tfsdklog: Reduced logger option copy and log level synchronization overhead'
+time: 2026-12-30T15:45:01Z
+custom:
+  Issue: "322"
