@@ -1,0 +1,5 @@
+kind: ENHANCEMENTS
+body: 'internal/logging: Reduced per-log allocations when applying omission and masking rules'
+time: 2026-12-30T14:00:31Z
+custom:
+  Issue: "318"

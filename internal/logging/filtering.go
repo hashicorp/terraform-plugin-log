@@ -19,9 +19,12 @@ const logMaskingReplacementString = "***"
 func (lo LoggerOpts) ShouldOmit(msg *string, fieldMaps ...map[string]interface{}) bool {
 	// Omit log if any of the configured keys is found in the given fields
 	if len(lo.OmitLogWithFieldKeys) > 0 {
-		fieldsKeys := fieldutils.FieldMapsToKeys(fieldMaps...)
-		if argKeysContain(fieldsKeys, lo.OmitLogWithFieldKeys) {
-			return true
+		for _, k := range lo.OmitLogWithFieldKeys {
+			for _, f := range fieldMaps {
+				if _, ok := f[k]; ok {
+					return true
+				}
+			}
 		}
 	}
 
@@ -111,32 +114,41 @@ func (lo LoggerOpts) ApplyMask(msg *string, fieldMaps ...map[string]interface{})
 }
 
 func OmitOrMask(tfLoggerOpts LoggerOpts, msg *string, additionalFields []map[string]interface{}) ([]interface{}, bool) {
-	additionalFieldsMap := fieldutils.MergeFieldMaps(additionalFields...)
+	var additionalFieldsMap map[string]interface{}
+	if len(additionalFields) > 0 {
+		additionalFieldsMap = fieldutils.MergeFieldMaps(additionalFields...)
+	}
 
 	// Apply the provider root LoggerOpts to determine if this log should be omitted
 	if tfLoggerOpts.ShouldOmit(msg, tfLoggerOpts.Fields, additionalFieldsMap) {
 		return nil, true
 	}
 
-	// Copy the logger fields, because ApplyMask changes the given maps in
-	// place and every log call that uses the same context shares them.
+	// Copy the logger fields only when field masking is configured, because
+	// ApplyMask changes field maps in place and every log call that uses the
+	// same context shares them. Message-only masking leaves field maps untouched.
 	// Reference: https://github.com/hashicorp/terraform-plugin-log/issues/246
-	fieldsMap := maps.Clone(tfLoggerOpts.Fields)
+	fieldsMap := tfLoggerOpts.Fields
+	if len(tfLoggerOpts.Fields) > 0 && tfLoggerOpts.hasFieldMasking() {
+		fieldsMap = maps.Clone(tfLoggerOpts.Fields)
+	}
 
 	// Apply the provider root LoggerOpts to apply masking to this log
-	tfLoggerOpts.ApplyMask(msg, fieldsMap, additionalFieldsMap)
+	if tfLoggerOpts.hasMasking() {
+		tfLoggerOpts.ApplyMask(msg, fieldsMap, additionalFieldsMap)
+	}
 
 	return hclogutils.FieldMapsToArgs(fieldsMap, additionalFieldsMap), false
 }
 
-func argKeysContain(haystack []string, needles []string) bool {
-	for _, h := range haystack {
-		for _, n := range needles {
-			if n == h {
-				return true
-			}
-		}
-	}
+func (lo LoggerOpts) hasFieldMasking() bool {
+	return len(lo.MaskFieldValuesWithFieldKeys) > 0 ||
+		len(lo.MaskAllFieldValuesRegexes) > 0 ||
+		len(lo.MaskAllFieldValuesStrings) > 0
+}
 
-	return false
+func (lo LoggerOpts) hasMasking() bool {
+	return lo.hasFieldMasking() ||
+		len(lo.MaskMessageRegexes) > 0 ||
+		len(lo.MaskMessageStrings) > 0
 }
