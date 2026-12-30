@@ -9,14 +9,14 @@ import (
 
 // FieldMapsToArgs will shallow merge field maps into a slice of key/value pairs
 // arguments (i.e. `[k1, v1, k2, v2, ...]`) expected by hc-log.Logger methods.
-func FieldMapsToArgs(maps ...map[string]any) []any {
-	switch len(maps) {
+func FieldMapsToArgs(ms ...map[string]any) []any {
+	switch len(ms) {
 	case 0:
 		return nil
 	case 1:
-		result := make([]any, 0, len(maps[0])*2)
+		result := make([]any, 0, len(ms[0])*2)
 
-		for k, v := range maps[0] {
+		for k, v := range ms[0] {
 			result = append(result, k, v)
 		}
 
@@ -24,17 +24,17 @@ func FieldMapsToArgs(maps ...map[string]any) []any {
 	case 2:
 		// Avoid an intermediate merged map for the common case of logger
 		// fields plus additional fields.
-		result := make([]any, 0, (len(maps[0])+len(maps[1]))*2)
+		result := make([]any, 0, (len(ms[0])+len(ms[1]))*2)
 
-		for k, v := range maps[0] {
-			if _, ok := maps[1][k]; ok {
+		for k, v := range ms[0] {
+			if _, ok := ms[1][k]; ok {
 				continue
 			}
 
 			result = append(result, k, v)
 		}
 
-		for k, v := range maps[1] {
+		for k, v := range ms[1] {
 			result = append(result, k, v)
 		}
 
@@ -42,6 +42,6 @@ func FieldMapsToArgs(maps ...map[string]any) []any {
 	default:
 		// As we merge all maps into one, we can use this
 		// same function recursively, falling back on the `switch case 1`.
-		return FieldMapsToArgs(fieldutils.MergeFieldMaps(maps...))
+		return FieldMapsToArgs(fieldutils.MergeFieldMaps(ms...))
 	}
 }
