@@ -1,0 +1,5 @@
+kind: ENHANCEMENTS
+body: 'internal/logging: Reduced CPU work when masking log fields by key'
+time: 2026-12-30T16:01:00Z
+custom:
+  Issue: "323"
