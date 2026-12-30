@@ -21,6 +21,24 @@ func FieldMapsToArgs(maps ...map[string]interface{}) []interface{} {
 		}
 
 		return result
+	case 2:
+		// Avoid an intermediate merged map for the common case of logger
+		// fields plus additional fields.
+		result := make([]interface{}, 0, (len(maps[0])+len(maps[1]))*2)
+
+		for k, v := range maps[0] {
+			if _, ok := maps[1][k]; ok {
+				continue
+			}
+
+			result = append(result, k, v)
+		}
+
+		for k, v := range maps[1] {
+			result = append(result, k, v)
+		}
+
+		return result
 	default:
 		// As we merge all maps into one, we can use this
 		// same function recursively, falling back on the `switch case 1`.
